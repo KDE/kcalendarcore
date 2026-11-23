@@ -63,7 +63,7 @@ msgstr "暂定"
 #: attendee.cpp:335
 msgctxt "KCalendarCore::Attendee::Private|@item event or to-do delegated"
 msgid "Delegated"
-msgstr "已委派"
+msgstr "已委托"
 
 #: attendee.cpp:337
 msgctxt "KCalendarCore::Attendee::Private|@item to-do completed"
