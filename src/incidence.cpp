@@ -237,7 +237,7 @@ bool Incidence::equals(const IncidenceBase &incidence) const
         && stringCompare(summary(), i2->summary())
         && summaryIsRich() == i2->summaryIsRich()
         && categories() == i2->categories()
-        && stringCompare(relatedTo(), i2->relatedTo())
+        && d->mRelatedToUid == i2->d_func()->mRelatedToUid
         && resources() == i2->resources()
         && d->mStatus == i2->d_func()->mStatus
         && (d->mStatus == StatusNone || stringCompare(d->mStatusString, i2->d_func()->mStatusString))
@@ -516,16 +516,28 @@ QString Incidence::categoriesStr() const
 
 void Incidence::setRelatedTo(const QString &relatedToUid, RelType relType)
 {
-    // TODO: RFC says that an incidence can have more than one related-to field
-    // even for the same relType.
+    setRelatedToUids(relatedToUid.isEmpty() ? QStringList() : QStringList{relatedToUid}, relType);
+}
 
+void Incidence::setRelatedToUids(const QStringList &uids, RelType relType)
+{
     Q_D(Incidence);
-    if (d->mRelatedToUid[relType] != relatedToUid) {
+    if (d->mRelatedToUid.values(relType) != uids) {
         update();
-        d->mRelatedToUid[relType] = relatedToUid;
+        d->mRelatedToUid.remove(relType);
+        // QMultiMap inserts a new value before existing values for the same key.
+        for (auto it = uids.crbegin(); it != uids.crend(); ++it) {
+            d->mRelatedToUid.insert(relType, *it);
+        }
         setFieldDirty(FieldRelatedTo);
         updated();
     }
+}
+
+QStringList Incidence::relatedToUids(RelType relType) const
+{
+    Q_D(const Incidence);
+    return d->mRelatedToUid.values(relType);
 }
 
 QString Incidence::relatedTo(RelType relType) const
@@ -1218,7 +1230,7 @@ void Incidence::deserialize(QDataStream &in)
     int attachmentCount;
     int alarmCount;
     int conferencesCount;
-    QMap<int, QString> relatedToUid;
+    QMultiMap<int, QString> relatedToUid;
     Q_D(Incidence);
     deserializeKDateTimeAsQDateTime(in, d->mCreated);
     in >> d->mRevision >> d->mDescription >> d->mDescriptionIsRich >> d->mSummary >> d->mSummaryIsRich >> d->mLocation >> d->mLocationIsRich >> d->mCategories
@@ -1262,9 +1274,9 @@ void Incidence::deserialize(QDataStream &in)
 
     d->mRelatedToUid.clear();
 
-    auto it = relatedToUid.cbegin();
-    auto end = relatedToUid.cend();
-    for (; it != end; ++it) {
+    auto it = relatedToUid.cend();
+    while (it != relatedToUid.cbegin()) {
+        --it;
         d->mRelatedToUid.insert(static_cast<Incidence::RelType>(it.key()), it.value());
     }
 }

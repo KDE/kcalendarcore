@@ -36,6 +36,7 @@ private Q_SLOTS:
     void testCalendarProperties();
     void testRelatedToTypes_data();
     void testRelatedToTypes();
+    void testRelatedToStorage();
 };
 
 #endif

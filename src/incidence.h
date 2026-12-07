@@ -283,7 +283,7 @@ public:
     /*!
        \enum KCalendarCore::Incidence::RelType
        \brief The different types of RELTYPE values specified by the RFC.
-       \note Only RelTypeParent is supported for now.
+       \note Only RelTypeParent is used to build the calendar hierarchy.
 
        \value RelTypeParent
        The related incidence is a parent.
@@ -591,7 +591,7 @@ public:
 
       \a relType specifies the relation type.
 
-      \warning KCalendarCore only supports one related-to field per reltype for now.
+      Replaces all UIDs for this relation type. An empty UID removes the relations.
 
       \sa relatedTo().
     */
@@ -602,13 +602,29 @@ public:
       This function should only be used when constructing a calendar before
       the related incidence exists.
 
-      \warning KCalendarCore only supports one related-to field per reltype for now.
+      If there are multiple UIDs for this relation type, returns the first one.
 
       \a relType specifies the relation type.
 
       \sa setRelatedTo().
     */
     Q_REQUIRED_RESULT QString relatedTo(RelType relType = RelTypeParent) const;
+
+    /*!
+      Sets the related incidence \a uids for \a relType, replacing existing
+      relations of that type. An empty list removes the relations.
+      Only the first parent UID is used to build the calendar hierarchy.
+      \sa relatedToUids(), setRelatedTo()
+      \since 6.34
+    */
+    void setRelatedToUids(const QStringList &uids, RelType relType);
+
+    /*!
+      Returns all related incidence UIDs for \a relType.
+      \sa setRelatedToUids(), relatedTo()
+      \since 6.34
+    */
+    Q_REQUIRED_RESULT QStringList relatedToUids(RelType relType) const;
 
     /*!
       Set the incidence color, as added in RFC7986.

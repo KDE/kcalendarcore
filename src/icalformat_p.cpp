@@ -450,9 +450,16 @@ void ICalFormatImpl::writeIncidence(icalcomponent *parent, const Incidence::Ptr 
         icalcomponent_add_property(parent, icalproperty_new_categories(categories.toUtf8().constData()));
     }
 
-    // related event
-    if (!incidence->relatedTo().isEmpty()) {
-        icalcomponent_add_property(parent, icalproperty_new_relatedto(incidence->relatedTo().toUtf8().constData()));
+    // RELATED-TO defaults to PARENT. Other relation types need an explicit parameter.
+    for (const auto relType : {Incidence::RelTypeParent, Incidence::RelTypeChild, Incidence::RelTypeSibling}) {
+        const auto uids = incidence->relatedToUids(relType);
+        for (const auto &uid : uids) {
+            auto *property = icalproperty_new_relatedto(uid.toUtf8().constData());
+            if (relType != Incidence::RelTypeParent) {
+                icalproperty_add_parameter(property, icalparameter_new_reltype(relType == Incidence::RelTypeChild ? ICAL_RELTYPE_CHILD : ICAL_RELTYPE_SIBLING));
+            }
+            icalcomponent_add_property(parent, property);
+        }
     }
 
     // recurrenceid
@@ -1156,6 +1163,28 @@ icalproperty *ICalFormatImpl::writeConference(const Conference &conference)
     return p;
 }
 
+static Incidence::RelType readRelatedTo(icalproperty *property, const Incidence::Ptr &incidence)
+{
+    auto relType = Incidence::RelTypeParent;
+    if (const auto parameter = icalproperty_get_first_parameter(property, ICAL_RELTYPE_PARAMETER)) {
+        switch (icalparameter_get_reltype(parameter)) {
+        case ICAL_RELTYPE_CHILD:
+            relType = Incidence::RelTypeChild;
+            break;
+        case ICAL_RELTYPE_SIBLING:
+            relType = Incidence::RelTypeSibling;
+            break;
+        default:
+            // RFC 5545 section 3.2.15: unknown values are treated as PARENT.
+            break;
+        }
+    }
+    auto uids = incidence->relatedToUids(relType);
+    uids.append(QString::fromUtf8(icalproperty_get_relatedto(property)));
+    incidence->setRelatedToUids(uids, relType);
+    return relType;
+}
+
 Todo::Ptr ICalFormatImpl::readTodo(icalcomponent *vtodo, const ICalTimeZoneCache *tzlist)
 {
     Todo::Ptr todo(new Todo);
@@ -1183,15 +1212,13 @@ Todo::Ptr ICalFormatImpl::readTodo(icalcomponent *vtodo, const ICalTimeZoneCache
             todo->setPercentComplete(icalproperty_get_percentcomplete(p));
             break;
 
-        case ICAL_RELATEDTO_PROPERTY: // related todo (parent)
-            if (const auto relType = icalproperty_get_first_parameter(p, ICAL_RELTYPE_PARAMETER);
-                relType && (icalparameter_get_reltype(relType) == ICAL_RELTYPE_CHILD || icalparameter_get_reltype(relType) == ICAL_RELTYPE_SIBLING)) {
-                // The hierarchy stores parent links; treating CHILD as PARENT creates cycles on round-trip.
-                break;
+        case ICAL_RELATEDTO_PROPERTY: {
+            const auto relType = readRelatedTo(p, todo);
+            if (relType == Incidence::RelTypeParent && !mTodosRelate.contains(todo)) {
+                mTodosRelate.append(todo);
             }
-            todo->setRelatedTo(QString::fromUtf8(icalproperty_get_relatedto(p)));
-            mTodosRelate.append(todo);
             break;
+        }
 
         case ICAL_DTSTART_PROPERTY:
             // Flag that todo has start date. Value is read in by readIncidence().
@@ -1261,15 +1288,13 @@ Event::Ptr ICalFormatImpl::readEvent(icalcomponent *vevent, const ICalTimeZoneCa
             dtEndProcessed = true;
             break;
         }
-        case ICAL_RELATEDTO_PROPERTY: // related event (parent)
-            if (const auto relType = icalproperty_get_first_parameter(p, ICAL_RELTYPE_PARAMETER);
-                relType && (icalparameter_get_reltype(relType) == ICAL_RELTYPE_CHILD || icalparameter_get_reltype(relType) == ICAL_RELTYPE_SIBLING)) {
-                // The hierarchy stores parent links; treating CHILD as PARENT creates cycles on round-trip.
-                break;
+        case ICAL_RELATEDTO_PROPERTY: {
+            const auto relType = readRelatedTo(p, event);
+            if (relType == Incidence::RelTypeParent && !mEventsRelate.contains(event)) {
+                mEventsRelate.append(event);
             }
-            event->setRelatedTo(QString::fromUtf8(icalproperty_get_relatedto(p)));
-            mEventsRelate.append(event);
             break;
+        }
 
         case ICAL_TRANSP_PROPERTY: { // Transparency
             icalproperty_transp transparency = icalproperty_get_transp(p);

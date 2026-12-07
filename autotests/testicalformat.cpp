@@ -13,6 +13,7 @@
 #include "memorycalendar.h"
 #include "occurrenceiterator.h"
 
+#include <QDataStream>
 #include <QTest>
 #include <QTimeZone>
 
@@ -611,24 +612,35 @@ void ICalFormatTest::testRelatedToTypes_data()
     QTest::addColumn<QString>("component");
     QTest::addColumn<QString>("relations");
     QTest::addColumn<QString>("parent");
+    QTest::addColumn<QStringList>("children");
+    QTest::addColumn<QStringList>("siblings");
     for (const auto &component : {QStringLiteral("VTODO"), QStringLiteral("VEVENT")}) {
-        const auto add = [&](const char *name, const QString &relations, const QString &parent) {
-            QTest::newRow(qPrintable(component + QLatin1Char('-') + QString::fromLatin1(name))) << component << relations << parent;
-        };
+        const auto add =
+            [&](const char *name, const QString &relations, const QString &parent, const QStringList &children = {}, const QStringList &siblings = {}) {
+                QTest::newRow(qPrintable(component + QLatin1Char('-') + QString::fromLatin1(name))) << component << relations << parent << children << siblings;
+            };
         add("implicit-parent", QStringLiteral("RELATED-TO:parent\n"), QStringLiteral("parent"));
         add("explicit-parent", QStringLiteral("RELATED-TO;RELTYPE=PARENT:parent\n"), QStringLiteral("parent"));
         add("unknown-extension", QStringLiteral("RELATED-TO;RELTYPE=X-CUSTOM:parent\n"), QStringLiteral("parent"));
         add("unknown-token", QStringLiteral("RELATED-TO;RELTYPE=UNRECOGNIZED:parent\n"), QStringLiteral("parent"));
-        add("child", QStringLiteral("RELATED-TO;RELTYPE=CHILD:child\n"), QString());
-        add("sibling", QStringLiteral("RELATED-TO;RELTYPE=SIBLING:sibling\n"), QString());
+        add("child", QStringLiteral("RELATED-TO;RELTYPE=CHILD:child\n"), QString(), {QStringLiteral("child")});
+        add("sibling", QStringLiteral("RELATED-TO;RELTYPE=SIBLING:sibling\n"), QString(), {}, {QStringLiteral("sibling")});
         add("parent-before-children",
             QStringLiteral("RELATED-TO;RELTYPE=PARENT:parent\nRELATED-TO;RELTYPE="
                            "CHILD:child1\nRELATED-TO;RELTYPE=CHILD:child2\n"),
-            QStringLiteral("parent"));
+            QStringLiteral("parent"),
+            {QStringLiteral("child1"), QStringLiteral("child2")});
         add("parent-after-child",
             QStringLiteral("RELATED-TO;RELTYPE=CHILD:child\nRELATED-TO;RELTYPE="
                            "PARENT:parent\n"),
-            QStringLiteral("parent"));
+            QStringLiteral("parent"),
+            {QStringLiteral("child")});
+        add("mixed-relations",
+            QStringLiteral("RELATED-TO;RELTYPE=SIBLING:sibling1\nRELATED-TO;RELTYPE=CHILD:child1\n"
+                           "RELATED-TO:parent\nRELATED-TO;RELTYPE=SIBLING:sibling2\nRELATED-TO;RELTYPE=CHILD:child2\n"),
+            QStringLiteral("parent"),
+            {QStringLiteral("child1"), QStringLiteral("child2")},
+            {QStringLiteral("sibling1"), QStringLiteral("sibling2")});
     }
 }
 
@@ -637,6 +649,8 @@ void ICalFormatTest::testRelatedToTypes()
     QFETCH(QString, component);
     QFETCH(QString, relations);
     QFETCH(QString, parent);
+    QFETCH(QStringList, children);
+    QFETCH(QStringList, siblings);
     ICalFormat format;
     const QString text = QStringLiteral(
                              "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//test//"
@@ -648,6 +662,34 @@ void ICalFormatTest::testRelatedToTypes()
     auto incidence = calendar->incidence(QStringLiteral("task"));
     QVERIFY(incidence);
     QCOMPARE(incidence->relatedTo(), parent);
+    QCOMPARE(incidence->relatedToUids(Incidence::RelTypeChild), children);
+    QCOMPARE(incidence->relatedToUids(Incidence::RelTypeSibling), siblings);
+    const Incidence::Ptr cloned(incidence->clone());
+    QCOMPARE(cloned->relatedToUids(Incidence::RelTypeChild), children);
+    QCOMPARE(cloned->relatedToUids(Incidence::RelTypeSibling), siblings);
+
+    Incidence::Ptr assigned(incidence->clone());
+    assigned->setRelatedTo(QString(), Incidence::RelTypeChild);
+    assigned->setRelatedTo(QString(), Incidence::RelTypeSibling);
+    *static_cast<IncidenceBase *>(assigned.data()) = *incidence;
+    QCOMPARE(assigned->relatedToUids(Incidence::RelTypeChild), children);
+    QCOMPARE(assigned->relatedToUids(Incidence::RelTypeSibling), siblings);
+
+    QByteArray data;
+    QDataStream out(&data, QIODevice::WriteOnly);
+    out << incidence.staticCast<IncidenceBase>();
+    QCOMPARE(out.status(), QDataStream::Ok);
+    IncidenceBase::Ptr restored(incidence->clone());
+    restored.staticCast<Incidence>()->setRelatedTo(QString(), Incidence::RelTypeChild);
+    restored.staticCast<Incidence>()->setRelatedTo(QString(), Incidence::RelTypeSibling);
+    QDataStream in(&data, QIODevice::ReadOnly);
+    in >> restored;
+    QCOMPARE(in.status(), QDataStream::Ok);
+    QCOMPARE(restored.staticCast<Incidence>()->relatedToUids(Incidence::RelTypeChild), children);
+    QCOMPARE(restored.staticCast<Incidence>()->relatedToUids(Incidence::RelTypeSibling), siblings);
+
+    // Editing an unrelated field must not discard the relations.
+    incidence->setSummary(QStringLiteral("Edited summary"));
     const auto serialized = format.toString(calendar);
     QVERIFY(!serialized.contains(QStringLiteral("RELATED-TO:child")));
     QVERIFY(!serialized.contains(QStringLiteral("RELATED-TO:sibling")));
@@ -656,6 +698,42 @@ void ICalFormatTest::testRelatedToTypes()
     const auto rereadIncidence = reread->incidence(QStringLiteral("task"));
     QVERIFY(rereadIncidence);
     QCOMPARE(rereadIncidence->relatedTo(), parent);
+    QCOMPARE(rereadIncidence->relatedToUids(Incidence::RelTypeChild), children);
+    QCOMPARE(rereadIncidence->relatedToUids(Incidence::RelTypeSibling), siblings);
+    QCOMPARE(rereadIncidence->summary(), QStringLiteral("Edited summary"));
+    for (const auto &uid : children) {
+        QVERIFY(serialized.contains(QStringLiteral("RELATED-TO;RELTYPE=CHILD:") + uid));
+    }
+    for (const auto &uid : siblings) {
+        QVERIFY(serialized.contains(QStringLiteral("RELATED-TO;RELTYPE=SIBLING:") + uid));
+    }
+}
+
+void ICalFormatTest::testRelatedToStorage()
+{
+    Event event;
+    event.setRelatedTo(QStringLiteral("parent"));
+    event.setRelatedToUids({QStringLiteral("child1"), QStringLiteral("child2")}, Incidence::RelTypeChild);
+    event.setRelatedToUids({QStringLiteral("sibling1"), QStringLiteral("sibling2")}, Incidence::RelTypeSibling);
+    QCOMPARE(event.relatedTo(), QStringLiteral("parent"));
+    QCOMPARE(event.relatedTo(Incidence::RelTypeChild), QStringLiteral("child1"));
+    Event copy(event);
+    QVERIFY(event == copy);
+    copy.setRelatedToUids({QStringLiteral("child1"), QStringLiteral("other")}, Incidence::RelTypeChild);
+    QVERIFY(event != copy);
+    copy.setRelatedToUids(event.relatedToUids(Incidence::RelTypeChild), Incidence::RelTypeChild);
+    copy.setRelatedToUids({QStringLiteral("sibling1"), QStringLiteral("other")}, Incidence::RelTypeSibling);
+    QVERIFY(event != copy);
+
+    // The existing setter replaces all UIDs for its type and leaves other types intact.
+    event.setRelatedTo(QStringLiteral("replacement"), Incidence::RelTypeChild);
+    QCOMPARE(event.relatedToUids(Incidence::RelTypeChild), QStringList{QStringLiteral("replacement")});
+    event.setRelatedTo(QString(), Incidence::RelTypeChild);
+    QVERIFY(event.relatedToUids(Incidence::RelTypeChild).isEmpty());
+    QCOMPARE(event.relatedTo(), QStringLiteral("parent"));
+    QCOMPARE(event.relatedToUids(Incidence::RelTypeSibling).size(), 2);
+    event.setRelatedToUids({}, Incidence::RelTypeSibling);
+    QVERIFY(event.relatedTo(Incidence::RelTypeSibling).isEmpty());
 }
 
 #include "moc_testicalformat.cpp"

@@ -52,7 +52,7 @@ public:
     QStringList mResources; // resources list (not calendar resources)
     QString mStatusString; // status string, for custom status
     QString mSchedulingID; // ID for scheduling mails
-    QMap<Incidence::RelType, QString> mRelatedToUid; // incidence uid this is related to, for each relType
+    QMultiMap<Incidence::RelType, QString> mRelatedToUid; // related incidence UIDs, grouped by relation type
     QDateTime mRecurrenceId; // recurrenceId
     Conference::List mConferences; // conference list
 
