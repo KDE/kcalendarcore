@@ -606,4 +606,56 @@ END:VCALENDAR)";
         trimmedOutput.contains(R"([{"DisplayName":"{{location}}"\,"LocationAnnotation":""\,"LocationUri":""\,"LocationStreet":""\,"LocationCity":""}])"_L1));
 }
 
+void ICalFormatTest::testRelatedToTypes_data()
+{
+    QTest::addColumn<QString>("component");
+    QTest::addColumn<QString>("relations");
+    QTest::addColumn<QString>("parent");
+    for (const auto &component : {QStringLiteral("VTODO"), QStringLiteral("VEVENT")}) {
+        const auto add = [&](const char *name, const QString &relations, const QString &parent) {
+            QTest::newRow(qPrintable(component + QLatin1Char('-') + QString::fromLatin1(name))) << component << relations << parent;
+        };
+        add("implicit-parent", QStringLiteral("RELATED-TO:parent\n"), QStringLiteral("parent"));
+        add("explicit-parent", QStringLiteral("RELATED-TO;RELTYPE=PARENT:parent\n"), QStringLiteral("parent"));
+        add("unknown-extension", QStringLiteral("RELATED-TO;RELTYPE=X-CUSTOM:parent\n"), QStringLiteral("parent"));
+        add("unknown-token", QStringLiteral("RELATED-TO;RELTYPE=UNRECOGNIZED:parent\n"), QStringLiteral("parent"));
+        add("child", QStringLiteral("RELATED-TO;RELTYPE=CHILD:child\n"), QString());
+        add("sibling", QStringLiteral("RELATED-TO;RELTYPE=SIBLING:sibling\n"), QString());
+        add("parent-before-children",
+            QStringLiteral("RELATED-TO;RELTYPE=PARENT:parent\nRELATED-TO;RELTYPE="
+                           "CHILD:child1\nRELATED-TO;RELTYPE=CHILD:child2\n"),
+            QStringLiteral("parent"));
+        add("parent-after-child",
+            QStringLiteral("RELATED-TO;RELTYPE=CHILD:child\nRELATED-TO;RELTYPE="
+                           "PARENT:parent\n"),
+            QStringLiteral("parent"));
+    }
+}
+
+void ICalFormatTest::testRelatedToTypes()
+{
+    QFETCH(QString, component);
+    QFETCH(QString, relations);
+    QFETCH(QString, parent);
+    ICalFormat format;
+    const QString text = QStringLiteral(
+                             "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//test//"
+                             "EN\nBEGIN:%1\nUID:task\nDTSTAMP:20261207T100000Z\nDTSTART:"
+                             "20261207T100000Z\n%2END:%1\nEND:VCALENDAR\n")
+                             .arg(component, relations);
+    auto calendar = MemoryCalendar::Ptr(new MemoryCalendar(QTimeZone::utc()));
+    QVERIFY(format.fromString(calendar, text));
+    auto incidence = calendar->incidence(QStringLiteral("task"));
+    QVERIFY(incidence);
+    QCOMPARE(incidence->relatedTo(), parent);
+    const auto serialized = format.toString(calendar);
+    QVERIFY(!serialized.contains(QStringLiteral("RELATED-TO:child")));
+    QVERIFY(!serialized.contains(QStringLiteral("RELATED-TO:sibling")));
+    auto reread = MemoryCalendar::Ptr(new MemoryCalendar(QTimeZone::utc()));
+    QVERIFY(format.fromString(reread, serialized));
+    const auto rereadIncidence = reread->incidence(QStringLiteral("task"));
+    QVERIFY(rereadIncidence);
+    QCOMPARE(rereadIncidence->relatedTo(), parent);
+}
+
 #include "moc_testicalformat.cpp"

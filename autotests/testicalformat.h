@@ -34,6 +34,8 @@ private Q_SLOTS:
     void testAllDaySchedulingMessage();
     void testAllDayRecurringUntil();
     void testCalendarProperties();
+    void testRelatedToTypes_data();
+    void testRelatedToTypes();
 };
 
 #endif

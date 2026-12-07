@@ -1184,6 +1184,11 @@ Todo::Ptr ICalFormatImpl::readTodo(icalcomponent *vtodo, const ICalTimeZoneCache
             break;
 
         case ICAL_RELATEDTO_PROPERTY: // related todo (parent)
+            if (const auto relType = icalproperty_get_first_parameter(p, ICAL_RELTYPE_PARAMETER);
+                relType && (icalparameter_get_reltype(relType) == ICAL_RELTYPE_CHILD || icalparameter_get_reltype(relType) == ICAL_RELTYPE_SIBLING)) {
+                // The hierarchy stores parent links; treating CHILD as PARENT creates cycles on round-trip.
+                break;
+            }
             todo->setRelatedTo(QString::fromUtf8(icalproperty_get_relatedto(p)));
             mTodosRelate.append(todo);
             break;
@@ -1257,6 +1262,11 @@ Event::Ptr ICalFormatImpl::readEvent(icalcomponent *vevent, const ICalTimeZoneCa
             break;
         }
         case ICAL_RELATEDTO_PROPERTY: // related event (parent)
+            if (const auto relType = icalproperty_get_first_parameter(p, ICAL_RELTYPE_PARAMETER);
+                relType && (icalparameter_get_reltype(relType) == ICAL_RELTYPE_CHILD || icalparameter_get_reltype(relType) == ICAL_RELTYPE_SIBLING)) {
+                // The hierarchy stores parent links; treating CHILD as PARENT creates cycles on round-trip.
+                break;
+            }
             event->setRelatedTo(QString::fromUtf8(icalproperty_get_relatedto(p)));
             mEventsRelate.append(event);
             break;
