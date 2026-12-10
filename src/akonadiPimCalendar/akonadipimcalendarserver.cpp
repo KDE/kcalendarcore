@@ -30,7 +30,11 @@ AkonadiPimCalendarServer::AkonadiPimCalendarServer(const QString &service, const
 
 QList<KCalendarCore::Calendar::Ptr> AkonadiPimCalendarServer::calendars() const
 {
-    return {};
+    auto calendars = QList<KCalendarCore::Calendar::Ptr>();
+    for (const auto &calendar : mCalendars) {
+        calendars.append(calendar->calendar());
+    }
+    return calendars;
 }
 
 void AkonadiPimCalendarServer::slotGetCalendars(QDBusPendingCallWatcher *call)
@@ -45,7 +49,15 @@ void AkonadiPimCalendarServer::slotGetCalendars(QDBusPendingCallWatcher *call)
             qCWarning(AKONADIPIMCALENDAR_LOG) << "Incomplete calendar : missing path or id";
             continue;
         }
-        mCalendars.insert(calendar.value(QStringLiteral("id")).toString(), std::make_shared<AkonadiPimCalendarCalendar>());
+        const auto id = calendar.value(QStringLiteral("id")).toString();
+        auto const calendarPtr = std::make_shared<AkonadiPimCalendarCalendar>(mService, id, calendar.value(QStringLiteral("path")).toString());
+        if (calendar.contains(QStringLiteral("name"))) {
+            calendarPtr->setName(calendar.value(QStringLiteral("name")).toString());
+        }
+        if (calendar.contains(QStringLiteral("color"))) {
+            calendarPtr->setColor(calendar.value(QStringLiteral("color")).toString());
+        }
+        mCalendars.insert(id, calendarPtr);
     }
     call->deleteLater();
 }
@@ -57,7 +69,13 @@ void AkonadiPimCalendarServer::slotCalendarCreated(const AkonadiPimCalendarItem 
     }
 
     const auto id = item.data.value(QStringLiteral("id")).toString();
-    auto const calendarPtr = std::make_shared<AkonadiPimCalendarCalendar>();
+    auto const calendarPtr = std::make_shared<AkonadiPimCalendarCalendar>(mService, id, item.data.value(QStringLiteral("path")).toString());
+    if (item.data.contains(QStringLiteral("name"))) {
+        calendarPtr->setName(item.data.value(QStringLiteral("name")).toString());
+    }
+    if (item.data.contains(QStringLiteral("color"))) {
+        calendarPtr->setColor(item.data.value(QStringLiteral("color")).toString());
+    }
     mCalendars.insert(id, calendarPtr);
 }
 
@@ -66,6 +84,13 @@ void AkonadiPimCalendarServer::slotCalendarChanged(const AkonadiPimCalendarItem 
     auto calendar = mCalendars.value(item.id);
     if (!calendar) {
         return;
+    }
+
+    if (item.data.contains(QStringLiteral("name"))) {
+        calendar->setName(item.data.value(QStringLiteral("name")).toString());
+    }
+    if (item.data.contains(QStringLiteral("color"))) {
+        calendar->setColor(item.data.value(QStringLiteral("color")).toString());
     }
 }
 
