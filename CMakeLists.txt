@@ -71,6 +71,10 @@ if(USE_QML)
     find_package(Qt6 ${REQUIRED_QT_VERSION} CONFIG REQUIRED Qml)
 endif()
 
+if(UNIX AND NOT ANDROID AND NOT APPLE)
+    find_package(Qt6 ${REQUIRED_QT_VERSION} CONFIG REQUIRED DBus)
+endif()
+
 set(LibIcal_MIN_VERSION "3.0")
 # TODO remove our FindLibIcal.cmake in favor of upstream LibIcalConfig.cmake once the following issues are resolved:
 # https://github.com/libical/libical/pull/510

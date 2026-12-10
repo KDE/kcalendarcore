@@ -115,6 +115,10 @@ if(ANDROID)
     target_compile_definitions(KF6CalendarCore PRIVATE -DQT_STATICPLUGIN)
 endif()
 
+if(UNIX AND NOT ANDROID AND NOT APPLE)
+    add_subdirectory(akonadiPimCalendar)
+endif()
+
 ecm_qt_declare_logging_category(KF6CalendarCore
     HEADER kcalendarcore_debug.h
     IDENTIFIER KCALCORE_LOG
