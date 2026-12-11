@@ -66,6 +66,45 @@ macro_unit_tests(
   mimedatatest
 )
 
+if(UNIX AND NOT ANDROID AND NOT APPLE AND BUILD_SHARED_LIBS)
+    find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
+
+    add_executable(testakonadipimcalendar testakonadipimcalendar.cpp)
+    target_link_libraries(
+        testakonadipimcalendar
+        PRIVATE
+            KF6CalendarCore
+            Qt6::Test
+            Qt6::DBus
+    )
+    ecm_mark_as_test(testakonadipimcalendar)
+    # A static plugin cannot be unloaded, so give each test a fresh process.
+    foreach(
+        test_case
+        IN
+        ITEMS
+            testLoadPlugin
+            testInitialData
+            testAddProvider
+            testDeleteProvider
+            testAddServer
+            testDeleteServer
+            testAddCalendar
+            testUpdateCalendar
+            testDeleteCalendar
+            testAddEvent
+            testUpdateEvent
+            testDeleteEvent
+    )
+        add_test(
+            NAME testakonadipimcalendar_${test_case}
+            COMMAND
+                ${CMAKE_COMMAND} -E env --unset=KCALENDARCORE_DISABLE_AKONADIPLUGIN ${DBUS_RUN_SESSION} --
+                $<TARGET_FILE:testakonadipimcalendar> ${test_case}
+        )
+    endforeach()
+endif()
+
 set_target_properties(
     testmemorycalendar
     PROPERTIES
