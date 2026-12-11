@@ -66,6 +66,27 @@ macro_unit_tests(
   mimedatatest
 )
 
+if(TARGET akonadipimcalendarplugin AND BUILD_SHARED_LIBS)
+    find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
+
+    add_executable(testakonadipimcalendar testakonadipimcalendar.cpp)
+    target_link_libraries(
+        testakonadipimcalendar
+        PRIVATE
+            KF6CalendarCore
+            Qt6::Test
+            Qt6::DBus
+    )
+    target_compile_definitions(testakonadipimcalendar PRIVATE PLUGIN_PATH="$<TARGET_FILE:akonadipimcalendarplugin>")
+    add_dependencies(testakonadipimcalendar akonadipimcalendarplugin)
+    ecm_mark_as_test(testakonadipimcalendar)
+    add_test(
+        NAME testakonadipimcalendar
+        COMMAND
+            ${DBUS_RUN_SESSION} -- $<TARGET_FILE:testakonadipimcalendar>
+    )
+endif()
+
 set_target_properties(
     testmemorycalendar
     PROPERTIES
