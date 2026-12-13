@@ -283,7 +283,7 @@ Constraint::Constraint(const QTimeZone &timeZone, int wkst)
 
 Constraint::Constraint(const QDateTime &dt, RecurrenceRule::PeriodType type, int wkst)
     : weekstart(wkst)
-    , timeZone(dt.timeZone())
+    , timeZone(dt.timeRepresentation())
 {
     clear();
     readDateTime(dt, type);
@@ -1167,7 +1167,7 @@ void RecurrenceRule::Private::buildConstraints()
     mTimedRepetition = 0;
     mNoByRules = mBySetPos.isEmpty();
     mConstraints.clear();
-    Constraint con(mDateStart.timeZone());
+    Constraint con(mDateStart.timeRepresentation());
     if (mWeekStart > 0) {
         con.setWeekstart(mWeekStart);
     }
@@ -1622,7 +1622,7 @@ int RecurrenceRule::durationTo(const QDate &date) const
 QDateTime RecurrenceRule::getPreviousDate(const QDateTime &afterDate) const
 {
     // Convert to the time spec used by this recurrence rule
-    QDateTime toDate(afterDate.toTimeZone(d->mDateStart.timeZone()));
+    QDateTime toDate(afterDate.toTimeZone(d->mDateStart.timeRepresentation()));
 
     // Invalid starting point, or beyond end of recurrence
     if (!toDate.isValid() || toDate < d->mDateStart) {
@@ -1633,7 +1633,7 @@ QDateTime RecurrenceRule::getPreviousDate(const QDateTime &afterDate) const
         // It's a simple sub-daily recurrence with no constraints
         QDateTime prev = toDate;
         if (d->mDuration >= 0 && endDt().isValid() && toDate > endDt()) {
-            prev = endDt().addSecs(1).toTimeZone(d->mDateStart.timeZone());
+            prev = endDt().addSecs(1).toTimeZone(d->mDateStart.timeRepresentation());
         }
         int n = static_cast<int>((d->mDateStart.secsTo(prev) - 1) % d->mTimedRepetition);
         if (n < 0) {
@@ -1657,7 +1657,7 @@ QDateTime RecurrenceRule::getPreviousDate(const QDateTime &afterDate) const
 
     QDateTime prev = toDate;
     if (d->mDuration >= 0 && endDt().isValid() && toDate > endDt()) {
-        prev = endDt().addSecs(1).toTimeZone(d->mDateStart.timeZone());
+        prev = endDt().addSecs(1).toTimeZone(d->mDateStart.timeRepresentation());
     }
 
     Constraint interval(d->getPreviousValidDateInterval(prev, recurrenceType()));
@@ -1688,7 +1688,7 @@ QDateTime RecurrenceRule::getPreviousDate(const QDateTime &afterDate) const
 QDateTime RecurrenceRule::getNextDate(const QDateTime &preDate) const
 {
     // Convert to the time spec used by this recurrence rule
-    QDateTime fromDate(preDate.toTimeZone(d->mDateStart.timeZone()));
+    QDateTime fromDate(preDate.toTimeZone(d->mDateStart.timeRepresentation()));
     // Beyond end of recurrence
     if (d->mDuration >= 0 && endDt().isValid() && fromDate >= endDt()) {
         return QDateTime();
@@ -1749,8 +1749,8 @@ QDateTime RecurrenceRule::getNextDate(const QDateTime &preDate) const
 
 QList<QDateTime> RecurrenceRule::timesInInterval(const QDateTime &dtStart, const QDateTime &dtEnd) const
 {
-    const QDateTime start = dtStart.toTimeZone(d->mDateStart.timeZone());
-    const QDateTime end = dtEnd.toTimeZone(d->mDateStart.timeZone());
+    const QDateTime start = dtStart.toTimeZone(d->mDateStart.timeRepresentation());
+    const QDateTime end = dtEnd.toTimeZone(d->mDateStart.timeRepresentation());
     QList<QDateTime> result;
     if (end < d->mDateStart) {
         return result; // before start of recurrence

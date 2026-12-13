@@ -26,6 +26,32 @@ static void setTimeZone(const char *zonename)
 
 using namespace KCalendarCore;
 
+void TimesInIntervalTest::testTimeRepresentation_data()
+{
+    QTest::addColumn<QTimeZone>("zone");
+    QTest::newRow("local") << QTimeZone(QTimeZone::LocalTime);
+    QTest::newRow("utc") << QTimeZone(QTimeZone::UTC);
+    QTest::newRow("offset") << QTimeZone::fromSecondsAheadOfUtc(5 * 3600 + 45 * 60);
+    QTest::newRow("dst") << QTimeZone("Europe/Berlin");
+}
+
+void TimesInIntervalTest::testTimeRepresentation()
+{
+    QFETCH(QTimeZone, zone);
+    const QDateTime start(QDate(2024, 3, 30), QTime(12, 0), zone);
+    Event event;
+    event.setDtStart(start);
+    event.recurrence()->setDaily(1);
+    const auto times = event.recurrence()->timesInInterval(start, start.addDays(1));
+    QCOMPARE(times.size(), 2);
+    QCOMPARE(times.last(), start.addDays(1));
+    QCOMPARE(times.last().timeRepresentation(), zone);
+
+    event.recurrence()->setHourly(1);
+    QCOMPARE(event.recurrence()->getNextDateTime(start).timeRepresentation(), zone);
+    QCOMPARE(event.recurrence()->getPreviousDateTime(start.addSecs(7200)).timeRepresentation(), zone);
+}
+
 void TimesInIntervalTest::test()
 {
     const QDateTime currentDate(QDate::currentDate(), {});

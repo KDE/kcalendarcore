@@ -17,6 +17,8 @@ class TimesInIntervalTest : public QObject
     Q_OBJECT
 private Q_SLOTS:
     void test();
+    void testTimeRepresentation_data();
+    void testTimeRepresentation();
     void testSubDailyRecurrenceIntervalInclusive();
     void testSubDailyRecurrence2();
     void testSubDailyRecurrenceIntervalLimits();
