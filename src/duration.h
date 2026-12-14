@@ -101,6 +101,7 @@ public:
       \a type the unit of time to use (seconds or days)
 
     */
+    /* cppcheck-suppress noExplicitConstructor */
     Duration(int duration, Type type = Seconds);
 
     /*!

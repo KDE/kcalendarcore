@@ -108,7 +108,7 @@ QDate DateHelper::getNthWeek(int year, int weeknumber, short weekstart)
     int adjust = -(7 + dt.dayOfWeek() - weekstart) % 7;
     if (weeknumber > 0) {
         dt = dt.addDays(7 * (weeknumber - 1) + adjust);
-    } else if (weeknumber < 0) {
+    } else {
         dt = dt.addYears(1);
         dt = dt.addDays(7 * weeknumber + adjust);
     }
@@ -484,6 +484,7 @@ bool Constraint::merge(const Constraint &interval)
 QList<QDateTime> Constraint::dateTimes(RecurrenceRule::PeriodType type) const
 {
     QList<QDateTime> result;
+    /* cppcheck-suppress knownConditionTrueFalse */
     if (!isConsistent(type)) {
         return result;
     }
@@ -1252,8 +1253,8 @@ void RecurrenceRule::Private::buildConstraints()
 #if ICAL_CHECK_VERSION(3, 99, 99)
             for (i = 0, iend = mByDays.count(); i < iend; ++i) {
 #else
-            const int iend = std::min(mByDays.count(), static_cast<qsizetype>(ICAL_BY_DAY_SIZE));
-            for (i = 0; i < iend && mByDays[i].day() != ICAL_RECURRENCE_ARRAY_MAX && mByDays[i].pos() != ICAL_RECURRENCE_ARRAY_MAX; ++i) {
+            const int iendDays = std::min(mByDays.count(), static_cast<qsizetype>(ICAL_BY_DAY_SIZE));
+            for (i = 0; i < iendDays && mByDays[i].day() != ICAL_RECURRENCE_ARRAY_MAX && mByDays[i].pos() != ICAL_RECURRENCE_ARRAY_MAX; ++i) {
 #endif
                 con = mConstraints[c];
                 con.setWeekday(mByDays[i].day());
@@ -1671,10 +1672,10 @@ QDateTime RecurrenceRule::getPreviousDate(const QDateTime &afterDate) const
     while (interval.intervalDateTime(recurrenceType()) > d->mDateStart) {
         interval.increase(recurrenceType(), -int(frequency()));
         // The returned date list is sorted
-        auto dts = d->datesForInterval(interval, recurrenceType());
+        auto dtsForType = d->datesForInterval(interval, recurrenceType());
         // The list is sorted, so take the last one.
-        if (!dts.isEmpty()) {
-            prev = dts.last();
+        if (!dtsForType.isEmpty()) {
+            prev = dtsForType.last();
             if (prev.isValid() && prev >= d->mDateStart) {
                 return prev;
             } else {
@@ -1733,9 +1734,9 @@ QDateTime RecurrenceRule::getNextDate(const QDateTime &preDate) const
     // TODO: some validity checks to avoid infinite loops for contradictory constraints
     int loop = 0;
     do {
-        auto dts = d->datesForInterval(interval, recurrenceType());
-        if (!dts.isEmpty()) {
-            QDateTime ret(dts[0]);
+        auto dtsForType = d->datesForInterval(interval, recurrenceType());
+        if (!dtsForType.isEmpty()) {
+            QDateTime ret(dtsForType[0]);
             if (d->mDuration >= 0 && ret > end) {
                 return QDateTime();
             } else {
@@ -1825,11 +1826,10 @@ QList<QDateTime> RecurrenceRule::timesInInterval(const QDateTime &dtStart, const
     do {
         auto dts = d->datesForInterval(interval, recurrenceType());
         auto it = dts.begin();
-        auto itEnd = dts.end();
         if (loop == 0) {
             it = std::lower_bound(dts.begin(), dts.end(), st);
         }
-        itEnd = std::upper_bound(it, dts.end(), enddt);
+        auto itEnd = std::upper_bound(it, dts.end(), enddt);
         if (itEnd != dts.end()) {
             loop = LOOP_LIMIT;
         }
