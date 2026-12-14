@@ -624,7 +624,7 @@ QDataStream &KCalendarCore::operator<<(QDataStream &out, const KCalendarCore::In
     out << static_cast<quint32>(KCALCORE_SERIALIZATION_VERSION);
     out << static_cast<qint32>(i->type());
 
-    out << *(static_cast<CustomProperties *>(i.data()));
+    out << *i.data();
     serializeQDateTimeAsKDateTime(out, i->d_ptr->mLastModified);
     serializeQDateTimeAsKDateTime(out, i->d_ptr->mDtStart);
     out << i->organizer() << i->d_ptr->mUid << i->d_ptr->mDuration << i->d_ptr->mAllDay << i->d_ptr->mHasDuration << i->d_ptr->mComments << i->d_ptr->mContacts
@@ -667,7 +667,7 @@ QDataStream &KCalendarCore::operator>>(QDataStream &in, KCalendarCore::Incidence
 
     in >> type;
 
-    in >> *(static_cast<CustomProperties *>(i.data()));
+    in >> *i.data();
     deserializeKDateTimeAsQDateTime(in, i->d_ptr->mLastModified);
     deserializeKDateTimeAsQDateTime(in, i->d_ptr->mDtStart);
     in >> i->d_ptr->mOrganizer >> i->d_ptr->mUid >> i->d_ptr->mDuration >> i->d_ptr->mAllDay >> i->d_ptr->mHasDuration >> i->d_ptr->mComments

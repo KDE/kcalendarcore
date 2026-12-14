@@ -140,7 +140,8 @@ public:
             const auto incidenceRecStart = inc->dateTime(Incidence::RoleRecurrenceStart);
             if (incidenceRecStart.isValid()) {
                 // Calendar::instances might have performance issues if the underlying implementation needs to search for exceptions instead of caching them
-                for (const Incidence::Ptr &exception : calendar.instances(inc)) {
+                const auto exceptionsList = calendar.instances(inc);
+                for (const Incidence::Ptr &exception : exceptionsList) {
                     recurrenceIds.insert(exception->recurrenceId().toTimeZone(incidenceRecStart.timeZone()), exception);
                 }
             }

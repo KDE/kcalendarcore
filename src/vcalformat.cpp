@@ -136,7 +136,7 @@ bool VCalFormat::fromRawString(const Calendar::Ptr &calendar, const QByteArray &
     Q_D(VCalFormat);
     d->mCalendar = calendar;
 
-    if (!string.size()) {
+    if (string.isEmpty()) {
         return false;
     }
 

@@ -1961,6 +1961,7 @@ void ICalFormatImpl::readCustomProperties(icalcomponent *parent, CustomPropertie
     icalproperty *p = icalcomponent_get_first_property(parent, ICAL_X_PROPERTY);
     icalparameter *param = nullptr;
 
+    QStringList parametervalues;
     while (p) {
         QString nvalue = QString::fromUtf8(icalproperty_get_x(p));
         if (nvalue.isEmpty()) {
@@ -1981,7 +1982,7 @@ void ICalFormatImpl::readCustomProperties(icalcomponent *parent, CustomPropertie
             }
             property = name;
             value = nvalue;
-            QStringList parametervalues;
+            parametervalues.clear();
             for (param = icalproperty_get_first_parameter(p, ICAL_ANY_PARAMETER); param; param = icalproperty_get_next_parameter(p, ICAL_ANY_PARAMETER)) {
                 // 'c' is owned by ical library => all we need to do is just use it
                 const char *c = icalparameter_as_ical_string(param);

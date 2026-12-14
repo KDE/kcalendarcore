@@ -209,6 +209,8 @@ icalcomponent *ICalTimeZoneParser::icalcomponentFromQTimeZone(const QTimeZone &t
     // distinct combination of phase after and UTC offset before the transition.
     icaldatetimeperiodtype dtperiod;
     dtperiod.period = icalperiodtype_null_period();
+    QList<QDateTime> times;
+    QList<QDateTime> rdates; // dates which (probably) need to be written as RDATEs
     for (;;) {
         int i = 0;
         for (; i < trcount && transitionsDone[i]; ++i) {
@@ -260,9 +262,9 @@ icalcomponent *ICalTimeZoneParser::icalcomponentFromQTimeZone(const QTimeZone &t
         int nthFromEnd = 0; // nth last (weekday) of month
         int newRule;
         int rule = 0;
-        QList<QDateTime> rdates; // dates which (probably) need to be written as RDATEs
-        QList<QDateTime> times;
+        rdates.clear(); // dates which (probably) need to be written as RDATEs
         QDateTime qdt = transits.at(i).atUtc; // set 'qdt' for start of loop
+        times.clear();
         times += qdt;
         transitionsDone[i] = true;
         do {
