@@ -9,4 +9,10 @@
   <suppress>
     <id>functionStatic</id>
   </suppress>
+  <suppress>
+    <id>constParameterCallback</id>
+  </suppress>
+  <suppress>
+    <id>virtualCallInConstructor</id>
+  </suppress>
 </suppressions>

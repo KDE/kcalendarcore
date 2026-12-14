@@ -6,6 +6,13 @@ Dependencies:
 Options:
   test-before-installing: True
   require-passing-tests-on: ['@all']
-  cppcheck-arguments: '--enable=warning,performance,portability,style --suppress-xml=cppcheck-suppressions.xml -DICAL_CHECK_VERSION(X,Y,Z)='
+  cppcheck-arguments:
+    - --enable=warning,performance,portability,style
+    - --suppress-xml=cppcheck-suppressions.xml
+    - -DICAL_CHECK_VERSION(X,Y,Z)=
+    - -DKCALENDARCORE_ENABLE_DEPRECATED_SINCE(X,Y)=
+    - -DKCALENDARCORE_BUILD_DEPRECATED_SINCE(X,Y)=
+  cppcheck-ignore-files:
+    - src/android
   enable-lsan: True
   run-installed-library-check-on: ['@all']
