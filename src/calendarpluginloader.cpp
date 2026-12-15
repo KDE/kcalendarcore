@@ -13,9 +13,13 @@
 using namespace KCalendarCore;
 
 struct PluginLoader {
+public:
     PluginLoader();
     ~PluginLoader();
     QPointer<KCalendarCore::CalendarPlugin> plugin;
+
+private:
+    Q_DISABLE_COPY(PluginLoader);
 };
 
 PluginLoader::PluginLoader()
