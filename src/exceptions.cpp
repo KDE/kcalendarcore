@@ -35,7 +35,7 @@ public:
     /**
       The current exception code.
     */
-    Exception::ErrorCode mCode;
+    Exception::ErrorCode mCode = Exception::LoadError;
 
     /** Arguments to pass to i18n(). */
     QStringList mArguments;
