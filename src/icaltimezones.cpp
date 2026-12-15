@@ -645,12 +645,12 @@ bool ICalTimeZoneParser::parsePhase(icalcomponent *c, bool daylight, ICalTimeZon
          */
         const QDateTime maxTime(MAX_DATE());
         Recurrence recur;
-        icalproperty *p = icalcomponent_get_first_property(c, ICAL_ANY_PROPERTY);
-        while (p) {
-            icalproperty_kind kind = icalproperty_isa(p);
+        icalproperty *prop = icalcomponent_get_first_property(c, ICAL_ANY_PROPERTY);
+        while (prop) {
+            icalproperty_kind kind = icalproperty_isa(prop);
             switch (kind) {
             case ICAL_RDATE_PROPERTY: {
-                icaltimetype t = icalproperty_get_rdate(p).time;
+                icaltimetype t = icalproperty_get_rdate(prop).time;
                 if (icaltime_is_date(t)) {
                     // RDATE with a DATE value inherits the (local) time from DTSTART
                     t.hour = dtstart.hour;
@@ -673,13 +673,13 @@ bool ICalTimeZoneParser::parsePhase(icalcomponent *c, bool daylight, ICalTimeZon
                 ICalFormat icf;
                 ICalFormatImpl impl(&icf);
 #if ICAL_CHECK_VERSION(3, 99, 99)
-                struct icalrecurrencetype *rrule = icalproperty_get_rrule(p);
+                struct icalrecurrencetype *rrule = icalproperty_get_rrule(prop);
                 if (!rrule) {
                     break;
                 }
                 impl.readRecurrence(*rrule, &r);
 #else
-                impl.readRecurrence(icalproperty_get_rrule(p), &r);
+                impl.readRecurrence(icalproperty_get_rrule(prop), &r);
 #endif
                 r.setStartDt(utcStart);
                 // The end date time specified in an RRULE must be in UTC.
@@ -697,7 +697,7 @@ bool ICalTimeZoneParser::parsePhase(icalcomponent *c, bool daylight, ICalTimeZon
             default:
                 break;
             }
-            p = icalcomponent_get_next_property(c, ICAL_ANY_PROPERTY);
+            prop = icalcomponent_get_next_property(c, ICAL_ANY_PROPERTY);
         }
         sortAndRemoveDuplicates(phase.transitions);
     }

@@ -34,19 +34,19 @@ struct {
     {ICAL_CLASS_CONFIDENTIAL, "CONFIDENTIAL"},
 };
 
-icalproperty_class icalenum_string_to_class(const char *name)
+icalproperty_class icalenum_string_to_class(const char *enumName)
 {
     for (const auto &m : ical_class_map) {
-        if (std::strcmp(m.name, name) == 0) {
+        if (std::strcmp(m.name, enumName) == 0) {
             return m.cls;
         }
     }
     return ICAL_CLASS_NONE;
 }
 
-icalproperty_transp icalenum_string_to_transp(const char *name)
+icalproperty_transp icalenum_string_to_transp(const char *enumName)
 {
-    return std::strcmp("TRANSPARENT", name) == 0 ? ICAL_TRANSP_TRANSPARENT : ICAL_TRANSP_OPAQUE;
+    return std::strcmp("TRANSPARENT", enumName) == 0 ? ICAL_TRANSP_TRANSPARENT : ICAL_TRANSP_OPAQUE;
 }
 
 class XCalProperty

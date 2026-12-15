@@ -215,9 +215,9 @@ bool Event::isMultiDay(const QTimeZone &zone) const
     // Update the cache
     // Also update Cache if spec is invalid
     {
-        auto d = static_cast<EventPrivate *>(d_ptr);
-        d->mMultiDayValid = true;
-        d->mMultiDay = multi;
+        auto ev = static_cast<EventPrivate *>(d_ptr);
+        ev->mMultiDayValid = true;
+        ev->mMultiDay = multi;
     }
     return multi;
 }

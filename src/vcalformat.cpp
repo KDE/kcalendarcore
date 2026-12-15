@@ -1385,10 +1385,10 @@ void VCalFormat::populate(VObject *vcal)
             while (moreIteration(&i)) {
                 curVO = nextVObject(&i);
                 if (strcmp(vObjectName(curVO), VCDayLightProp) == 0) {
-                    char *s = fakeCString(vObjectUStringZValue(curVO));
-                    QString dst = QLatin1String(s);
+                    char *fakeStr = fakeCString(vObjectUStringZValue(curVO));
+                    QString dst = QLatin1String(fakeStr);
                     QStringList argl = dst.split(QLatin1Char(','));
-                    deleteStr(s);
+                    deleteStr(fakeStr);
 
                     // Too short -> not interesting
                     if (argl.size() < 4) {

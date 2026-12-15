@@ -1469,28 +1469,28 @@ QString Incidence::recurrenceDescription() const
         break;
 
     case Recurrence::rWeekly: {
-        QStringList dayList;
+        QStringList dayNamesList;
         for (int i = 0; i < 7; ++i) {
             if (recur->days().testBit((i + weekStart + 6) % 7)) {
-                dayList.append(QLocale().dayName(((i + weekStart + 6) % 7) + 1, QLocale::ShortFormat));
+                dayNamesList.append(QLocale().dayName(((i + weekStart + 6) % 7) + 1, QLocale::ShortFormat));
             }
         }
-        QString dayNames;
-        if (dayList.isEmpty()) {
-            dayNames = IncidencePrivate::tr("no days", "Recurs weekly on no days");
+        QString dayNamesStr;
+        if (dayNamesList.isEmpty()) {
+            dayNamesStr = IncidencePrivate::tr("no days", "Recurs weekly on no days");
         } else {
-            dayNames = QLocale().createSeparatedList(dayList);
+            dayNamesStr = QLocale().createSeparatedList(dayNamesList);
         }
         if (recur->duration() != -1) {
             //~ singular Recurs weekly on %1 until %2
             //~ plural Recurs every %n weeks on %1 until %2
             recurStr = IncidencePrivate::tr("Recurs every %n weeks on %1 until %2", "Recurs weekly on [list of days] until end-date", recur->frequency())
-                           .arg(dayNames, recurEnd(this));
+                           .arg(dayNamesStr, recurEnd(this));
             appendOccurenceCount(recur, recurStr);
         } else {
             //~ singular Recurs weekly on %1
             //~ plural Recurs every %n weeks on %1
-            recurStr = IncidencePrivate::tr("Recurs every %n weeks on %1", "Recurs weekly on [list of days]", recur->frequency()).arg(dayNames);
+            recurStr = IncidencePrivate::tr("Recurs every %n weeks on %1", "Recurs weekly on [list of days]", recur->frequency()).arg(dayNamesStr);
         }
         break;
     }

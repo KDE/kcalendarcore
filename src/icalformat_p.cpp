@@ -1144,9 +1144,9 @@ icalcomponent *ICalFormatImpl::writeAlarm(const Alarm::Ptr &alarm)
     // Custom properties
     const QMap<QByteArray, QString> custom = alarm->customProperties();
     for (auto c = custom.cbegin(); c != custom.cend(); ++c) {
-        icalproperty *p = icalproperty_new_x(c.value().toUtf8().constData());
-        icalproperty_set_x_name(p, c.key().constData());
-        icalcomponent_add_property(a, p);
+        icalproperty *customProp = icalproperty_new_x(c.value().toUtf8().constData());
+        icalproperty_set_x_name(customProp, c.key().constData());
+        icalcomponent_add_property(a, customProp);
     }
 
     icalattach_unref(attach);
@@ -1623,21 +1623,21 @@ Attachment ICalFormatImpl::readAttachment(icalproperty *attach)
     }
 
     if (!attachment.isEmpty()) {
-        icalparameter *p = icalproperty_get_first_parameter(attach, ICAL_FMTTYPE_PARAMETER);
-        if (p) {
-            attachment.setMimeType(QLatin1String(icalparameter_get_fmttype(p)));
+        icalparameter *param = icalproperty_get_first_parameter(attach, ICAL_FMTTYPE_PARAMETER);
+        if (param) {
+            attachment.setMimeType(QLatin1String(icalparameter_get_fmttype(param)));
         }
 
         /* Support FILENAME property (Caldav). see https://datatracker.ietf.org/doc/html/rfc8607 */
-        p = icalproperty_get_first_parameter(attach, ICAL_FILENAME_PARAMETER);
-        if (p) {
-            attachment.setLabel(QString::fromUtf8(icalparameter_get_xvalue(p)));
+        param = icalproperty_get_first_parameter(attach, ICAL_FILENAME_PARAMETER);
+        if (param) {
+            attachment.setLabel(QString::fromUtf8(icalparameter_get_xvalue(param)));
         }
 
-        p = icalproperty_get_first_parameter(attach, ICAL_X_PARAMETER);
-        while (p) {
-            QString xname = QString::fromLatin1(icalparameter_get_xname(p)).toUpper();
-            QString xvalue = QString::fromUtf8(icalparameter_get_xvalue(p));
+        param = icalproperty_get_first_parameter(attach, ICAL_X_PARAMETER);
+        while (param) {
+            QString xname = QString::fromLatin1(icalparameter_get_xname(param)).toUpper();
+            QString xvalue = QString::fromUtf8(icalparameter_get_xvalue(param));
             if (xname == QLatin1String("X-CONTENT-DISPOSITION")) {
                 attachment.setShowInline(xvalue.toLower() == QLatin1String("inline"));
             } else if (xname == QLatin1String("X-LABEL")) {
@@ -1645,15 +1645,15 @@ Attachment ICalFormatImpl::readAttachment(icalproperty *attach)
             } else if (xname == QLatin1String("X-KONTACT-TYPE")) {
                 attachment.setLocal(xvalue.toLower() == QLatin1String("local"));
             }
-            p = icalproperty_get_next_parameter(attach, ICAL_X_PARAMETER);
+            param = icalproperty_get_next_parameter(attach, ICAL_X_PARAMETER);
         }
 
-        p = icalproperty_get_first_parameter(attach, ICAL_X_PARAMETER);
-        while (p) {
-            if (strncmp(icalparameter_get_xname(p), "X-LABEL", 7) == 0) {
-                attachment.setLabel(QString::fromUtf8(icalparameter_get_xvalue(p)));
+        param = icalproperty_get_first_parameter(attach, ICAL_X_PARAMETER);
+        while (param) {
+            if (strncmp(icalparameter_get_xname(param), "X-LABEL", 7) == 0) {
+                attachment.setLabel(QString::fromUtf8(icalparameter_get_xvalue(param)));
             }
-            p = icalproperty_get_next_parameter(attach, ICAL_X_PARAMETER);
+            param = icalproperty_get_next_parameter(attach, ICAL_X_PARAMETER);
         }
     }
 
@@ -1810,8 +1810,8 @@ void ICalFormatImpl::readIncidence(icalcomponent *parent, const Incidence::Ptr &
                     // A workaround for a bug in libical (https://github.com/libical/libical/issues/185)
                     // If a recurrenceId has both tzid and range, both parameters end up in the tzid.
                     // This results in invalid tzid's like: "Europe/Berlin;RANGE=THISANDFUTURE"
-                    const icalparameter *param = icalproperty_get_first_parameter(p, ICAL_TZID_PARAMETER);
-                    QString tzid = QString::fromLatin1(icalparameter_get_tzid(param));
+                    const icalparameter *tzidParam = icalproperty_get_first_parameter(p, ICAL_TZID_PARAMETER);
+                    QString tzid = QString::fromLatin1(icalparameter_get_tzid(tzidParam));
                     const QStringList parts = tzid.toLower().split(QLatin1Char(';'));
                     if (parts.contains(QLatin1String("range=thisandfuture"))) {
                         incidence->setThisAndFuture(true);
@@ -1970,10 +1970,10 @@ void ICalFormatImpl::readIncidenceBase(icalcomponent *parent, const IncidenceBas
         // Otherwise, next time we read the file, this function will return
         // an event with another random uid and we will have two events in the calendar.
         std::vector<const char *> properties(icalcomponent_count_properties(parent, ICAL_ANY_PROPERTY));
-        icalproperty *p = icalcomponent_get_first_property(parent, ICAL_ANY_PROPERTY);
+        icalproperty *prop = icalcomponent_get_first_property(parent, ICAL_ANY_PROPERTY);
         for (const char *&str : properties) {
-            str = icalproperty_as_ical_string(p);
-            p = icalcomponent_get_next_property(parent, ICAL_ANY_PROPERTY);
+            str = icalproperty_as_ical_string(prop);
+            prop = icalcomponent_get_next_property(parent, ICAL_ANY_PROPERTY);
         }
         std::sort(properties.begin(), properties.end(), [](const char *str1, const char *str2) {
             return strcmp(str1, str2) < 0;
@@ -2001,10 +2001,10 @@ void ICalFormatImpl::readCustomProperties(icalcomponent *parent, CustomPropertie
     while (p) {
         QString nvalue = QString::fromUtf8(icalproperty_get_x(p));
         if (nvalue.isEmpty()) {
-            icalvalue *value = icalproperty_get_value(p);
-            if (icalvalue_isa(value) == ICAL_TEXT_VALUE) {
-                // Calling icalvalue_get_text( value ) on a datetime value crashes.
-                nvalue = QString::fromUtf8(icalvalue_get_text(value));
+            icalvalue *xValue = icalproperty_get_value(p);
+            if (icalvalue_isa(xValue) == ICAL_TEXT_VALUE) {
+                // Calling icalvalue_get_text( xValue ) on a datetime value crashes.
+                nvalue = QString::fromUtf8(icalvalue_get_text(xValue));
             } else {
                 nvalue = QString::fromUtf8(icalproperty_get_value_as_string(p));
             }
@@ -2691,14 +2691,14 @@ icalcomponent *ICalFormatImpl::createCalendarComponent(const Calendar::Ptr &cal)
 
     // calendar name
     if (cal && !cal->name().isEmpty()) {
-        auto p = icalproperty_new_name(cal->name().toUtf8().constData());
-        icalcomponent_add_property(calendar, p);
+        auto nameProp = icalproperty_new_name(cal->name().toUtf8().constData());
+        icalcomponent_add_property(calendar, nameProp);
     }
 
     // calendar color
     if (cal && !cal->color().isEmpty()) {
-        auto p = icalproperty_new_color(cal->color().toUtf8().constData());
-        icalcomponent_add_property(calendar, p);
+        auto colorProp = icalproperty_new_color(cal->color().toUtf8().constData());
+        icalcomponent_add_property(calendar, colorProp);
     }
 
     // Add time zone
