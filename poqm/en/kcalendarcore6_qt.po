@@ -7,7 +7,7 @@ msgstr ""
 "X-Language: en\n"
 "X-Qt-Contexts: true\n"
 
-#: ../incidence.cpp:1327
+#: ../incidence.cpp:1339
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|number of occurrences"
 msgid "(%n occurrences)"
@@ -15,7 +15,7 @@ msgid_plural "(%n occurrences)"
 msgstr[0] "(one occurrence)"
 msgstr[1] "(%n occurrences)"
 
-#: ../incidence.cpp:1421
+#: ../incidence.cpp:1433
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N minutes until <end time>"
@@ -24,7 +24,7 @@ msgid_plural "Recurs every %n minutes until %1"
 msgstr[0] "Recurs every minute until %1"
 msgstr[1] "Recurs every %n minutes until %1"
 
-#: ../incidence.cpp:1427
+#: ../incidence.cpp:1439
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n minutes"
@@ -32,7 +32,7 @@ msgid_plural "Recurs every %n minutes"
 msgstr[0] "Recurs every minute"
 msgstr[1] "Recurs every %n minutes"
 
-#: ../incidence.cpp:1436
+#: ../incidence.cpp:1448
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N hours until <end time>"
@@ -41,7 +41,7 @@ msgid_plural "Recurs every %n hours until %1"
 msgstr[0] "Recurs hourly until %1"
 msgstr[1] "Recurs every %n hours until %1"
 
-#: ../incidence.cpp:1441
+#: ../incidence.cpp:1453
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n hours"
@@ -49,7 +49,7 @@ msgid_plural "Recurs every %n hours"
 msgstr[0] "Recurs hourly"
 msgstr[1] "Recurs every %n hours"
 
-#: ../incidence.cpp:1450
+#: ../incidence.cpp:1462
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N days until <end date>"
@@ -58,7 +58,7 @@ msgid_plural "Recurs every %n days until %1"
 msgstr[0] "Recurs daily until %1"
 msgstr[1] "Recurs every %n days until %1"
 
-#: ../incidence.cpp:1455
+#: ../incidence.cpp:1467
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n days"
@@ -66,7 +66,7 @@ msgid_plural "Recurs every %n days"
 msgstr[0] "Recurs daily"
 msgstr[1] "Recurs every %n days"
 
-#: ../incidence.cpp:1475
+#: ../incidence.cpp:1487
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs weekly on [list of days] until "
@@ -76,7 +76,7 @@ msgid_plural "Recurs every %n weeks on %1 until %2"
 msgstr[0] "Recurs weekly on %1 until %2"
 msgstr[1] "Recurs every %n weeks on %1 until %2"
 
-#: ../incidence.cpp:1481
+#: ../incidence.cpp:1493
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|Recurs weekly on [list of days]"
 msgid "Recurs every %n weeks on %1"
@@ -84,7 +84,7 @@ msgid_plural "Recurs every %n weeks on %1"
 msgstr[0] "Recurs weekly on %1"
 msgstr[1] "Recurs every %n weeks on %1"
 
-#: ../incidence.cpp:1491
+#: ../incidence.cpp:1503
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N months on the [2nd~|3rd~|...] "
@@ -94,7 +94,7 @@ msgid_plural "Recurs every %n months on the %1 %2 until %3"
 msgstr[0] "Recurs every month on the %1 %2 until %3"
 msgstr[1] "Recurs every %n months on the %1 %2 until %3"
 
-#: ../incidence.cpp:1500
+#: ../incidence.cpp:1512
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N months on the [2nd~|3rd~|...] "
@@ -104,7 +104,7 @@ msgid_plural "Recurs every %n months on the %1 %2"
 msgstr[0] "Recurs every month on the %1 %2"
 msgstr[1] "Recurs every %n months on the %1 %2"
 
-#: ../incidence.cpp:1511
+#: ../incidence.cpp:1523
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs monthly on the [1st~|2nd~|...] day "
@@ -114,7 +114,7 @@ msgid_plural "Recurs every %n months on the %1 day until %2"
 msgstr[0] "Recurs monthly on the %1 day until %2"
 msgstr[1] "Recurs every %n months on the %1 day until %2"
 
-#: ../incidence.cpp:1519
+#: ../incidence.cpp:1531
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs monthly on the [1st~|2nd~|...] day"
@@ -123,7 +123,7 @@ msgid_plural "Recurs every %n month on the %1 day"
 msgstr[0] "Recurs monthly on the %1 day"
 msgstr[1] "Recurs every %n month on the %1 day"
 
-#: ../incidence.cpp:1530
+#: ../incidence.cpp:1542
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs Every N years on month-name "
@@ -133,7 +133,7 @@ msgid_plural "Recurs every %n years on %1 %2 until %3"
 msgstr[0] "Recurs yearly on %1 %2 until %3"
 msgstr[1] "Recurs every %n years on %1 %2 until %3"
 
-#: ../incidence.cpp:1540
+#: ../incidence.cpp:1552
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs Every N years on month-name "
@@ -143,7 +143,7 @@ msgid_plural "Recurs every %n years on %1 %2"
 msgstr[0] "Recurs yearly on %1 %2"
 msgstr[1] "Recurs every %n years on %1 %2"
 
-#: ../incidence.cpp:1558
+#: ../incidence.cpp:1570
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N years on day N until end-date"
@@ -152,7 +152,7 @@ msgid_plural "Recurs every %n years on day %1 until %2"
 msgstr[0] "Recurs every year on day %1 until %2"
 msgstr[1] "Recurs every %n years on day %1 until %2"
 
-#: ../incidence.cpp:1564
+#: ../incidence.cpp:1576
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|Recurs every N YEAR[S] on day N"
 msgid "Recurs every %n years on day %1"
@@ -160,7 +160,7 @@ msgid_plural "Recurs every %n years on day %1"
 msgstr[0] "Recurs every year on day %1"
 msgstr[1] "Recurs every %n years on day %1"
 
-#: ../incidence.cpp:1575
+#: ../incidence.cpp:1587
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Every N years on the [2nd~|3rd~|...] "
@@ -170,7 +170,7 @@ msgid_plural "Every %n years on the %1 %2 of %3 until %4"
 msgstr[0] "Every year on the %1 %2 of %3 until %4"
 msgstr[1] "Every %n years on the %1 %2 of %3 until %4"
 
-#: ../incidence.cpp:1587
+#: ../incidence.cpp:1599
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Every N years on the [2nd~|3rd~|...] "
@@ -180,7 +180,7 @@ msgid_plural "Every %n years on the %1 %2 of %3"
 msgstr[0] "Every year on the %1 %2 of %3"
 msgstr[1] "Every %n years on the %1 %2 of %3"
 
-#: ../incidence.cpp:1654
+#: ../incidence.cpp:1666
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "%n days"
