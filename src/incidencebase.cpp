@@ -77,6 +77,7 @@ IncidenceBase::~IncidenceBase()
     delete d_ptr;
 }
 
+/* cppcheck-suppress operatorEqRetRefThis */
 IncidenceBase &IncidenceBase::operator=(const IncidenceBase &other)
 {
     Q_ASSERT(type() == other.type());

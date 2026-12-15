@@ -114,6 +114,7 @@ protected:
 
       Returns true if \a journal is equal to this object, or false if they are different.
     */
+    /* cppcheck-suppress uselessOverride */
     bool equals(const IncidenceBase &journal) const override;
 
     /*!

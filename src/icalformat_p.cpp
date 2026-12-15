@@ -819,6 +819,7 @@ icalproperty *ICalFormatImpl::writeAttachment(const Attachment &att)
 #if ICAL_CHECK_VERSION(3, 99, 99)
 icalrecurrencetype *ICalFormatImpl::writeRecurrenceRule(RecurrenceRule *recur)
 #else
+/* cppcheck-suppress constParameterPointer */
 icalrecurrencetype ICalFormatImpl::writeRecurrenceRule(RecurrenceRule *recur)
 #endif
 {
