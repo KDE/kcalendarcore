@@ -41,7 +41,7 @@ using namespace KCalendarCore;
 class KCalendarCore::ICalFormatPrivate : public KCalendarCore::CalFormatPrivate
 {
 public:
-    ICalFormatPrivate(ICalFormat *parent)
+    explicit ICalFormatPrivate(ICalFormat *parent)
         : mImpl(parent)
         , mTimeZone(QTimeZone::utc())
     {

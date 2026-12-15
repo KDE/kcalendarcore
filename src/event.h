@@ -111,6 +111,7 @@ public:
 
       \since 4.14
     */
+    /* cppcheck-suppress noExplicitConstructor */
     Event(const Incidence &other);
 
     /*!

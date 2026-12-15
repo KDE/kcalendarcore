@@ -48,7 +48,7 @@ template<class T>
 class AddVisitor : public Visitor
 {
 public:
-    AddVisitor(T *r)
+    explicit AddVisitor(T *r)
         : mResource(r)
     {
     }
@@ -83,7 +83,7 @@ template<class T>
 class DeleteVisitor : public Visitor
 {
 public:
-    DeleteVisitor(T *r)
+    explicit DeleteVisitor(T *r)
         : mResource(r)
     {
     }

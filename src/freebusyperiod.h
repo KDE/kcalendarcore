@@ -98,7 +98,7 @@ public:
       \a period is the period to copy
 
      */
-
+    /* cppcheck-suppress noExplicitConstructor */
     FreeBusyPeriod(const Period &period);
 
     /*!

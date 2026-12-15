@@ -69,6 +69,7 @@ public:
 
       \since 4.14
      */
+    /* cppcheck-suppress noExplicitConstructor */
     Todo(const Incidence &other);
 
     /*!

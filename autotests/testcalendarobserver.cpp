@@ -25,7 +25,7 @@ class SimpleObserver : public QObject, public Calendar::CalendarObserver
 {
     Q_OBJECT
 public:
-    SimpleObserver(Calendar *cal, QObject *parent = nullptr)
+    explicit SimpleObserver(Calendar *cal, QObject *parent = nullptr)
         : QObject(parent)
         , mCal(cal)
     {

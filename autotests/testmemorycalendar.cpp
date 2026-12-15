@@ -298,7 +298,7 @@ void MemoryCalendarTest::testRawEventsForDate()
 class TestCalendarObserver : public Calendar::CalendarObserver
 {
 public:
-    TestCalendarObserver(const Calendar::Ptr &cal)
+    explicit TestCalendarObserver(const Calendar::Ptr &cal)
         : mCalendar(cal)
     {
         cal->registerObserver(this);

@@ -49,7 +49,7 @@ public:
 
     // Copy IncidencePrivate and IncidenceBasePrivate members,
     // but default-initialize TodoPrivate members.
-    TodoPrivate(const Incidence &other)
+    explicit TodoPrivate(const Incidence &other)
         : IncidencePrivate(other)
     {
     }

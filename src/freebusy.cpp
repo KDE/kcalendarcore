@@ -36,7 +36,7 @@ public:
     FreeBusyPrivate() = default;
     FreeBusyPrivate(const FreeBusyPrivate &other) = default;
 
-    FreeBusyPrivate(const FreeBusyPeriod::List &busyPeriods)
+    explicit FreeBusyPrivate(const FreeBusyPeriod::List &busyPeriods)
         : IncidenceBasePrivate()
         , mBusyPeriods(busyPeriods)
     {
