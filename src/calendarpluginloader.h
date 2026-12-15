@@ -28,6 +28,10 @@ namespace KCalendarCore
  * \brief
  * Provides access to a KCalendarCore::CalendarPlugin instance, if available.
  *
+ * Since multiple calendar plugins exist for UNIX platforms, the environment
+ * variable \c KCALENDARCORE_DISABLE_AKONADIPLUGIN can be set to prevent the
+ * Akonadi calendar plugin from being loaded.
+ *
  * \since 5.97
  */
 class KCALENDARCORE_EXPORT CalendarPluginLoader

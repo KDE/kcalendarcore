@@ -12,6 +12,11 @@
 
 using namespace KCalendarCore;
 
+static bool isAkonadiPlugin(const QJsonObject &metadata)
+{
+    return metadata.value(QLatin1String("className")).toString() == QLatin1String("AkonadiPimCalendarPlugin");
+}
+
 struct PluginLoader {
     PluginLoader();
     ~PluginLoader();
@@ -23,6 +28,9 @@ PluginLoader::PluginLoader()
     // static plugins
     const auto staticPluginData = QPluginLoader::staticPlugins();
     for (const auto &data : staticPluginData) {
+        if (isAkonadiPlugin(data.metaData()) && qEnvironmentVariableIsSet("KCALENDARCORE_DISABLE_AKONADIPLUGIN")) {
+            continue;
+        }
         if (data.metaData().value(QLatin1String("IID")).toString() == QLatin1String("org.kde.kcalendarcore.CalendarPlugin")) {
             plugin = qobject_cast<KCalendarCore::CalendarPlugin *>(data.instance());
         }
