@@ -47,7 +47,7 @@ Q_SIGNALS:
     void calendarsChanged();
 
 private:
-    void *d;
+    void *d = nullptr;
 };
 
 }
