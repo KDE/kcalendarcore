@@ -899,13 +899,13 @@ void Recurrence::setYearlyDay(const QList<int> &days)
         return;
     }
 
-    QList<int> d(days);
+    QList<int> bD(days);
     QList<int> bYD(rrule->byYearDays());
 
-    sortAndRemoveDuplicates(d);
+    sortAndRemoveDuplicates(bD);
     sortAndRemoveDuplicates(bYD);
 
-    if (d != bYD) {
+    if (bD != bYD) {
         rrule->setByYearDays(days);
         updated();
     }
