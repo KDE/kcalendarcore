@@ -780,7 +780,7 @@ icalproperty *ICalFormatImpl::writeAttachment(const Attachment &att)
     if (att.isUri()) {
         attach = icalattach_new_from_url(att.uri().toUtf8().data());
     } else {
-        attach = icalattach_new_from_data((const char *)att.data().constData(), nullptr, nullptr);
+        attach = icalattach_new_from_data(static_cast<const char *>(att.data().constData()), nullptr, nullptr);
     }
     icalproperty *p = icalproperty_new_attach(attach);
 
