@@ -190,7 +190,7 @@ public:
       @param t ICal format date/time
       @return date/time, or invalid if @p t is not UTC
     */
-    static QDateTime readICalUtcDateTime(icalproperty *p, icaltimetype &t, const ICalTimeZoneCache *tzList = nullptr)
+    static QDateTime readICalUtcDateTime(icalproperty *p, const icaltimetype &t, const ICalTimeZoneCache *tzList = nullptr)
     {
         return readICalDateTime(p, t, tzList, true);
     }

@@ -209,6 +209,7 @@ QDataStream &KCalendarCore::operator<<(QDataStream &out, const KCalendarCore::Du
     return out;
 }
 
+/* cppcheck-suppress constParameterReference */
 QDataStream &KCalendarCore::operator>>(QDataStream &in, KCalendarCore::Duration &duration)
 {
     in >> duration.d->mDuration >> duration.d->mDaily;

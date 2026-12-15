@@ -238,6 +238,7 @@ QDataStream &KCalendarCore::operator<<(QDataStream &stream, const KCalendarCore:
     return stream << properties.d->mProperties << properties.d->mPropertyParameters;
 }
 
+/* cppcheck-suppress constParameterReference */
 QDataStream &KCalendarCore::operator>>(QDataStream &stream, KCalendarCore::CustomProperties &properties)
 {
     properties.d->mVolatileProperties.clear();
