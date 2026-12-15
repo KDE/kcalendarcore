@@ -180,7 +180,7 @@ void MemoryCalendar::doSetTimeZone(const QTimeZone &timeZone)
         table.clear();
     }
 
-    for (auto &table : d->mIncidences) {
+    for (const auto &table : d->mIncidences) {
         for (const auto &incidence : table) {
             const QDateTime dt = incidence->dateTime(Incidence::RoleCalendarHashing);
             if (dt.isValid()) {
