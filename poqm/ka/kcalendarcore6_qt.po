@@ -172,68 +172,68 @@ msgctxt "KCalendarCore::ExceptionPrivate|@item"
 msgid "Message does not contain ICAL_METHOD_PROPERTY"
 msgstr "შეტყობინება ICAL_METHOD_PROPERTY-ს არ შეიცავს"
 
-#: incidence.cpp:1276
+#: incidence.cpp:1288
 msgctxt ""
 "KCalendarCore::IncidencePrivate|@item incidence access if for everyone"
 msgid "Public"
 msgstr "საჯარო"
 
-#: incidence.cpp:1278
+#: incidence.cpp:1290
 msgctxt ""
 "KCalendarCore::IncidencePrivate|@item incidence access is by owner only"
 msgid "Private"
 msgstr "პირადი"
 
-#: incidence.cpp:1280
+#: incidence.cpp:1292
 msgctxt ""
 "KCalendarCore::IncidencePrivate|@item incidence access is by owner and a "
 "controlled group"
 msgid "Confidential"
 msgstr "კონფიდენციალური"
 
-#: incidence.cpp:1289
+#: incidence.cpp:1301
 msgctxt "KCalendarCore::IncidencePrivate|@item event is tentative"
 msgid "Tentative"
 msgstr "სავარაუდო"
 
-#: incidence.cpp:1291
+#: incidence.cpp:1303
 msgctxt "KCalendarCore::IncidencePrivate|@item event is definite"
 msgid "Confirmed"
 msgstr "დადასტურდა"
 
-#: incidence.cpp:1293
+#: incidence.cpp:1305
 msgctxt "KCalendarCore::IncidencePrivate|@item to-do is complete"
 msgid "Completed"
 msgstr "დასრულებულია"
 
-#: incidence.cpp:1295
+#: incidence.cpp:1307
 msgctxt "KCalendarCore::IncidencePrivate|@item to-do needs action"
 msgid "Needs-Action"
 msgstr "საჭიროებს-ქმედებას"
 
-#: incidence.cpp:1297
+#: incidence.cpp:1309
 msgctxt ""
 "KCalendarCore::IncidencePrivate|@item event or to-do is canceled; journal is "
 "removed"
 msgid "Canceled"
 msgstr "გაუქმებულია"
 
-#: incidence.cpp:1299
+#: incidence.cpp:1311
 msgctxt "KCalendarCore::IncidencePrivate|@item to-do is in process"
 msgid "In-Process"
 msgstr "მიმდინარეობს"
 
-#: incidence.cpp:1301
+#: incidence.cpp:1313
 msgctxt "KCalendarCore::IncidencePrivate|@item journal is in draft form"
 msgid "Draft"
 msgstr "მონახაზი"
 
-#: incidence.cpp:1303
+#: incidence.cpp:1315
 msgctxt "KCalendarCore::IncidencePrivate|@item journal is in final form"
 msgid "Final"
 msgstr "საბოლოო"
 
-#: incidence.cpp:1327
+#: incidence.cpp:1339
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|number of occurrences"
 msgid "(%n occurrences)"
@@ -241,327 +241,327 @@ msgid_plural "(%n occurrences)"
 msgstr[0] "(%n შემთხვევა)"
 msgstr[1] "(%n შემთხვევა)"
 
-#: incidence.cpp:1338 incidence.cpp:1415
+#: incidence.cpp:1350 incidence.cpp:1427
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "No recurrence"
 msgstr "არ მეორდება"
 
-#: incidence.cpp:1343
+#: incidence.cpp:1355
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "31st Last"
 msgstr "ბოლო 31-ე"
 
-#: incidence.cpp:1344
+#: incidence.cpp:1356
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "30th Last"
 msgstr "ბოლო 30-ე"
 
-#: incidence.cpp:1345
+#: incidence.cpp:1357
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "29th Last"
 msgstr "ბოლო 29-ე"
 
-#: incidence.cpp:1346
+#: incidence.cpp:1358
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "28th Last"
 msgstr "ბოლო 28-ე"
 
-#: incidence.cpp:1347
+#: incidence.cpp:1359
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "27th Last"
 msgstr "ბოლო 27-ე"
 
-#: incidence.cpp:1348
+#: incidence.cpp:1360
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "26th Last"
 msgstr "ბოლო 26-ე"
 
-#: incidence.cpp:1349
+#: incidence.cpp:1361
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "25th Last"
 msgstr "ბოლო 25-ე"
 
-#: incidence.cpp:1350
+#: incidence.cpp:1362
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "24th Last"
 msgstr "ბოლო 24-ე"
 
-#: incidence.cpp:1351
+#: incidence.cpp:1363
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "23rd Last"
 msgstr "ბოლო 23-ე"
 
-#: incidence.cpp:1352
+#: incidence.cpp:1364
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "22nd Last"
 msgstr "ბოლო 22-ე"
 
-#: incidence.cpp:1353
+#: incidence.cpp:1365
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "21st Last"
 msgstr "ბოლო 21-ე"
 
-#: incidence.cpp:1354
+#: incidence.cpp:1366
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "20th Last"
 msgstr "ბოლო 20-ე"
 
-#: incidence.cpp:1355
+#: incidence.cpp:1367
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "19th Last"
 msgstr "ბოლო 19-ე"
 
-#: incidence.cpp:1356
+#: incidence.cpp:1368
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "18th Last"
 msgstr "ბოლო 18-ე"
 
-#: incidence.cpp:1357
+#: incidence.cpp:1369
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "17th Last"
 msgstr "ბოლო 17-ე"
 
-#: incidence.cpp:1358
+#: incidence.cpp:1370
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "16th Last"
 msgstr "ბოლო 16-ე"
 
-#: incidence.cpp:1359
+#: incidence.cpp:1371
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "15th Last"
 msgstr "ბოლო 15-ე"
 
-#: incidence.cpp:1360
+#: incidence.cpp:1372
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "14th Last"
 msgstr "ბოლო 14-ე"
 
-#: incidence.cpp:1361
+#: incidence.cpp:1373
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "13th Last"
 msgstr "ბოლო 13-ე"
 
-#: incidence.cpp:1362
+#: incidence.cpp:1374
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "12th Last"
 msgstr "ბოლო 12-ე"
 
-#: incidence.cpp:1363
+#: incidence.cpp:1375
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "11th Last"
 msgstr "ბოლო 11-ე"
 
-#: incidence.cpp:1364
+#: incidence.cpp:1376
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "10th Last"
 msgstr "ბოლო მეათე"
 
-#: incidence.cpp:1365
+#: incidence.cpp:1377
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "9th Last"
 msgstr "ბოლო მეცხრე"
 
-#: incidence.cpp:1366
+#: incidence.cpp:1378
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "8th Last"
 msgstr "ბოლო მერვე"
 
-#: incidence.cpp:1367
+#: incidence.cpp:1379
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "7th Last"
 msgstr "ბოლო მეშვიდე"
 
-#: incidence.cpp:1368
+#: incidence.cpp:1380
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "6th Last"
 msgstr "ბოლო მეექვსე"
 
-#: incidence.cpp:1369
+#: incidence.cpp:1381
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "5th Last"
 msgstr "ბოლო მეხუთე"
 
-#: incidence.cpp:1370
+#: incidence.cpp:1382
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "4th Last"
 msgstr "ბოლო მეოთხე"
 
-#: incidence.cpp:1371
+#: incidence.cpp:1383
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "3rd Last"
 msgstr "ბოლო მესამე"
 
-#: incidence.cpp:1372
+#: incidence.cpp:1384
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "2nd Last"
 msgstr "ბოლო მეორე"
 
-#: incidence.cpp:1373
+#: incidence.cpp:1385
 msgctxt "KCalendarCore::IncidencePrivate|last day of the month"
 msgid "Last"
 msgstr "ბოლო"
 
-#: incidence.cpp:1374
+#: incidence.cpp:1386
 msgctxt "KCalendarCore::IncidencePrivate|unknown day of the month"
 msgid "unknown"
 msgstr "უცნობი"
 
-#: incidence.cpp:1375
+#: incidence.cpp:1387
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "1st"
 msgstr "პირველი"
 
-#: incidence.cpp:1376
+#: incidence.cpp:1388
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "2nd"
 msgstr "მეორე"
 
-#: incidence.cpp:1377
+#: incidence.cpp:1389
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "3rd"
 msgstr "მესამე"
 
-#: incidence.cpp:1378
+#: incidence.cpp:1390
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "4th"
 msgstr "მეოთხე"
 
-#: incidence.cpp:1379
+#: incidence.cpp:1391
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "5th"
 msgstr "მეხუთე"
 
-#: incidence.cpp:1380
+#: incidence.cpp:1392
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "6th"
 msgstr "მეექვსე"
 
-#: incidence.cpp:1381
+#: incidence.cpp:1393
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "7th"
 msgstr "მეშვიდე"
 
-#: incidence.cpp:1382
+#: incidence.cpp:1394
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "8th"
 msgstr "მერვე"
 
-#: incidence.cpp:1383
+#: incidence.cpp:1395
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "9th"
 msgstr "მეცხრე"
 
-#: incidence.cpp:1384
+#: incidence.cpp:1396
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "10th"
 msgstr "მეათე"
 
-#: incidence.cpp:1385
+#: incidence.cpp:1397
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "11th"
 msgstr "მეთერთმეტე"
 
-#: incidence.cpp:1386
+#: incidence.cpp:1398
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "12th"
 msgstr "მეთორმეტე"
 
-#: incidence.cpp:1387
+#: incidence.cpp:1399
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "13th"
 msgstr "მეცამეტე"
 
-#: incidence.cpp:1388
+#: incidence.cpp:1400
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "14th"
 msgstr "მეთოთხმეტე"
 
-#: incidence.cpp:1389
+#: incidence.cpp:1401
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "15th"
 msgstr "მეთხუთმეტე"
 
-#: incidence.cpp:1390
+#: incidence.cpp:1402
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "16th"
 msgstr "მეთექვსმეტე"
 
-#: incidence.cpp:1391
+#: incidence.cpp:1403
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "17th"
 msgstr "მეჩვიდმეტე"
 
-#: incidence.cpp:1392
+#: incidence.cpp:1404
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "18th"
 msgstr "მეთვრამეტე"
 
-#: incidence.cpp:1393
+#: incidence.cpp:1405
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "19th"
 msgstr "მეცხრამეტე"
 
-#: incidence.cpp:1394
+#: incidence.cpp:1406
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "20th"
 msgstr "მეოცე"
 
-#: incidence.cpp:1395
+#: incidence.cpp:1407
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "21st"
 msgstr "ოცდამეერთე"
 
-#: incidence.cpp:1396
+#: incidence.cpp:1408
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "22nd"
 msgstr "ოცდამეორე"
 
-#: incidence.cpp:1397
+#: incidence.cpp:1409
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "23rd"
 msgstr "ოცდამესამე"
 
-#: incidence.cpp:1398
+#: incidence.cpp:1410
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "24th"
 msgstr "ოცდამეოთხე"
 
-#: incidence.cpp:1399
+#: incidence.cpp:1411
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "25th"
 msgstr "ოცდამეხუთე"
 
-#: incidence.cpp:1400
+#: incidence.cpp:1412
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "26th"
 msgstr "ოცდამეექვსე"
 
-#: incidence.cpp:1401
+#: incidence.cpp:1413
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "27th"
 msgstr "ოცდამეშვიდე"
 
-#: incidence.cpp:1402
+#: incidence.cpp:1414
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "28th"
 msgstr "ოცდამერვე"
 
-#: incidence.cpp:1403
+#: incidence.cpp:1415
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "29th"
 msgstr "ოცდამეცხრე"
 
-#: incidence.cpp:1404
+#: incidence.cpp:1416
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "30th"
 msgstr "ოცდამეათე"
 
-#: incidence.cpp:1405
+#: incidence.cpp:1417
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "31st"
 msgstr "ოცდამეთერთმეტე"
 
-#: incidence.cpp:1421
+#: incidence.cpp:1433
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N minutes until <end time>"
@@ -570,7 +570,7 @@ msgid_plural "Recurs every %n minutes until %1"
 msgstr[0] "მეორდება ყოველ %n წუთში %1-მდე"
 msgstr[1] "მეორდება ყოველ %n წუთში %1-მდე"
 
-#: incidence.cpp:1427
+#: incidence.cpp:1439
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n minutes"
@@ -578,7 +578,7 @@ msgid_plural "Recurs every %n minutes"
 msgstr[0] "მეორდება ყოველ %n წუთში"
 msgstr[1] "მეორდება ყოველ %n წუთში"
 
-#: incidence.cpp:1436
+#: incidence.cpp:1448
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N hours until <end time>"
@@ -587,7 +587,7 @@ msgid_plural "Recurs every %n hours until %1"
 msgstr[0] "მეორდება ყოველ %n საათში %1-მდე"
 msgstr[1] "მეორდება ყოველ %n საათში %1-მდე"
 
-#: incidence.cpp:1441
+#: incidence.cpp:1453
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n hours"
@@ -595,7 +595,7 @@ msgid_plural "Recurs every %n hours"
 msgstr[0] "მეორდება ყოველ %n საათში"
 msgstr[1] "მეორდება ყოველ %n საათში"
 
-#: incidence.cpp:1450
+#: incidence.cpp:1462
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N days until <end date>"
@@ -604,7 +604,7 @@ msgid_plural "Recurs every %n days until %1"
 msgstr[0] "მეორდება ყოველ %n დღეში %1-მდე"
 msgstr[1] "მეორდება ყოველ %n დღეში %1-მდე"
 
-#: incidence.cpp:1455
+#: incidence.cpp:1467
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n days"
@@ -612,12 +612,12 @@ msgid_plural "Recurs every %n days"
 msgstr[0] "მეორდება ყოველ %n დღეში"
 msgstr[1] "მეორდება ყოველ %n დღეში"
 
-#: incidence.cpp:1468
+#: incidence.cpp:1480
 msgctxt "KCalendarCore::IncidencePrivate|Recurs weekly on no days"
 msgid "no days"
 msgstr "დღეების გარეშე"
 
-#: incidence.cpp:1475
+#: incidence.cpp:1487
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs weekly on [list of days] until end-"
@@ -627,7 +627,7 @@ msgid_plural "Recurs every %n weeks on %1 until %2"
 msgstr[0] "მეორდება ყოველ %n კვირაში %1-ზე %2-მდე"
 msgstr[1] "მეორდება ყოველ %n კვირაში %1-ზე %2-მდე"
 
-#: incidence.cpp:1481
+#: incidence.cpp:1493
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|Recurs weekly on [list of days]"
 msgid "Recurs every %n weeks on %1"
@@ -635,7 +635,7 @@ msgid_plural "Recurs every %n weeks on %1"
 msgstr[0] "მეორდება ყოველ %n კვირაში %1-ზე"
 msgstr[1] "მეორდება ყოველ %n კვირაში %1-ზე"
 
-#: incidence.cpp:1491
+#: incidence.cpp:1503
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N months on the [2nd~|3rd~|...] "
@@ -645,7 +645,7 @@ msgid_plural "Recurs every %n months on the %1 %2 until %3"
 msgstr[0] "მეორდება ყოველ %n თვეში %1 %2-ზე %3-მდე"
 msgstr[1] "მეორდება ყოველ %n თვეში %1 %2-ზე %3-მდე"
 
-#: incidence.cpp:1500
+#: incidence.cpp:1512
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N months on the [2nd~|3rd~|...] "
@@ -655,7 +655,7 @@ msgid_plural "Recurs every %n months on the %1 %2"
 msgstr[0] "მეორდება ყოველ %n თვეში %1 %2-ზე"
 msgstr[1] "მეორდება ყოველ %n თვეში %1 %2-ზე"
 
-#: incidence.cpp:1511
+#: incidence.cpp:1523
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs monthly on the [1st~|2nd~|...] day "
@@ -665,7 +665,7 @@ msgid_plural "Recurs every %n months on the %1 day until %2"
 msgstr[0] "მეორდება ყოველ %n თვეში %1 დღეზე %2-მდე"
 msgstr[1] "მეორდება ყოველ %n თვეში %1 დღეზე %2-მდე"
 
-#: incidence.cpp:1519
+#: incidence.cpp:1531
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs monthly on the [1st~|2nd~|...] day"
@@ -674,7 +674,7 @@ msgid_plural "Recurs every %n month on the %1 day"
 msgstr[0] "მეორდება ყოველ %n თვეში %1 დღეზე"
 msgstr[1] "მეორდება ყოველ %n თვეში %1 დღეზე"
 
-#: incidence.cpp:1530
+#: incidence.cpp:1542
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs Every N years on month-name [1st~|"
@@ -684,7 +684,7 @@ msgid_plural "Recurs every %n years on %1 %2 until %3"
 msgstr[0] "მეორდება ყოველ %n წელიწადში %1 %2-ზე %3-მდე"
 msgstr[1] "მეორდება ყოველ %n წელიწადში %1 %2-ზე %3-მდე"
 
-#: incidence.cpp:1540
+#: incidence.cpp:1552
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs Every N years on month-name [1st~|"
@@ -694,7 +694,7 @@ msgid_plural "Recurs every %n years on %1 %2"
 msgstr[0] "მეორდება ყოველ %n წელიწადში %1 %2-ზე"
 msgstr[1] "მეორდება ყოველ %n წელიწადში %1 %2-ზე"
 
-#: incidence.cpp:1544 incidence.cpp:1547
+#: incidence.cpp:1556 incidence.cpp:1559
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs Every year on month-name [1st~|"
@@ -702,7 +702,7 @@ msgctxt ""
 msgid "Recurs yearly on %1 %2"
 msgstr "მეორდება წელიწადში ერთხელ, %1 %2"
 
-#: incidence.cpp:1558
+#: incidence.cpp:1570
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N years on day N until end-date"
@@ -711,7 +711,7 @@ msgid_plural "Recurs every %n years on day %1 until %2"
 msgstr[0] "მეორდება %n წელიწადში %1 დღეზე %2-მდე"
 msgstr[1] "მეორდება %n წელიწადში %1 დღეზე %2-მდე"
 
-#: incidence.cpp:1564
+#: incidence.cpp:1576
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|Recurs every N YEAR[S] on day N"
 msgid "Recurs every %n years on day %1"
@@ -719,7 +719,7 @@ msgid_plural "Recurs every %n years on day %1"
 msgstr[0] "მემეორდება %n წელიწადში %1 დღეზე"
 msgstr[1] "მემეორდება %n წელიწადში %1 დღეზე"
 
-#: incidence.cpp:1575
+#: incidence.cpp:1587
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Every N years on the [2nd~|3rd~|...] "
@@ -729,7 +729,7 @@ msgid_plural "Every %n years on the %1 %2 of %3 until %4"
 msgstr[0] "ყოველ %n წელიწადში %1-ზე %2 / %3 %4-მდე"
 msgstr[1] "ყოველ %n წელიწადში %1-ზე %2 / %3 %4-მდე"
 
-#: incidence.cpp:1587
+#: incidence.cpp:1599
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Every N years on the [2nd~|3rd~|...] "
@@ -739,18 +739,18 @@ msgid_plural "Every %n years on the %1 %2 of %3"
 msgstr[0] "ყოველ %n წელიწადში %1-ზე %2 / %3"
 msgstr[1] "ყოველ %n წელიწადში %1-ზე %2 / %3"
 
-#: incidence.cpp:1597
+#: incidence.cpp:1609
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Incidence recurs"
 msgstr "ინციდენტი მეორდება"
 
-#: incidence.cpp:1610
+#: incidence.cpp:1622
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "minute %1"
 msgstr "წუთი %1"
 
-#: incidence.cpp:1654
+#: incidence.cpp:1666
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "%n days"
@@ -758,12 +758,12 @@ msgid_plural "%n days"
 msgstr[0] "%n დღე"
 msgstr[1] "%n დღე"
 
-#: incidence.cpp:1685
+#: incidence.cpp:1697
 msgctxt "KCalendarCore::IncidencePrivate|ellipsis"
 msgid "…"
 msgstr "…"
 
-#: incidence.cpp:1687
+#: incidence.cpp:1699
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "%1 (excluding %2)"

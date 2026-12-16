@@ -172,68 +172,68 @@ msgctxt "KCalendarCore::ExceptionPrivate|@item"
 msgid "Message does not contain ICAL_METHOD_PROPERTY"
 msgstr "لا تحتوي ”الرسالة“ صفة ICAL_METHOD_PROPERTY"
 
-#: incidence.cpp:1276
+#: incidence.cpp:1288
 msgctxt ""
 "KCalendarCore::IncidencePrivate|@item incidence access if for everyone"
 msgid "Public"
 msgstr "عام"
 
-#: incidence.cpp:1278
+#: incidence.cpp:1290
 msgctxt ""
 "KCalendarCore::IncidencePrivate|@item incidence access is by owner only"
 msgid "Private"
 msgstr "خاص"
 
-#: incidence.cpp:1280
+#: incidence.cpp:1292
 msgctxt ""
 "KCalendarCore::IncidencePrivate|@item incidence access is by owner and a "
 "controlled group"
 msgid "Confidential"
 msgstr "سري"
 
-#: incidence.cpp:1289
+#: incidence.cpp:1301
 msgctxt "KCalendarCore::IncidencePrivate|@item event is tentative"
 msgid "Tentative"
 msgstr "متردّد"
 
-#: incidence.cpp:1291
+#: incidence.cpp:1303
 msgctxt "KCalendarCore::IncidencePrivate|@item event is definite"
 msgid "Confirmed"
 msgstr "مؤكدة"
 
-#: incidence.cpp:1293
+#: incidence.cpp:1305
 msgctxt "KCalendarCore::IncidencePrivate|@item to-do is complete"
 msgid "Completed"
 msgstr "اكتملت"
 
-#: incidence.cpp:1295
+#: incidence.cpp:1307
 msgctxt "KCalendarCore::IncidencePrivate|@item to-do needs action"
 msgid "Needs-Action"
 msgstr "تحتاج إجراءً"
 
-#: incidence.cpp:1297
+#: incidence.cpp:1309
 msgctxt ""
 "KCalendarCore::IncidencePrivate|@item event or to-do is canceled; journal is "
 "removed"
 msgid "Canceled"
 msgstr "مُلغاة"
 
-#: incidence.cpp:1299
+#: incidence.cpp:1311
 msgctxt "KCalendarCore::IncidencePrivate|@item to-do is in process"
 msgid "In-Process"
 msgstr "جارية"
 
-#: incidence.cpp:1301
+#: incidence.cpp:1313
 msgctxt "KCalendarCore::IncidencePrivate|@item journal is in draft form"
 msgid "Draft"
 msgstr "مسودة"
 
-#: incidence.cpp:1303
+#: incidence.cpp:1315
 msgctxt "KCalendarCore::IncidencePrivate|@item journal is in final form"
 msgid "Final"
 msgstr "نهائية"
 
-#: incidence.cpp:1327
+#: incidence.cpp:1339
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|number of occurrences"
 msgid "(%n occurrences)"
@@ -245,327 +245,327 @@ msgstr[3] "(%n تكرارات)"
 msgstr[4] "(%n تكرارًا)"
 msgstr[5] "(%n تكرار)"
 
-#: incidence.cpp:1338 incidence.cpp:1415
+#: incidence.cpp:1350 incidence.cpp:1427
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "No recurrence"
 msgstr "بلا تكرار"
 
-#: incidence.cpp:1343
+#: incidence.cpp:1355
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "31st Last"
 msgstr "الحادي والثلاثون من النهاية"
 
-#: incidence.cpp:1344
+#: incidence.cpp:1356
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "30th Last"
 msgstr "الثلاثون من النهاية"
 
-#: incidence.cpp:1345
+#: incidence.cpp:1357
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "29th Last"
 msgstr "التاسع والعشرون من النهاية"
 
-#: incidence.cpp:1346
+#: incidence.cpp:1358
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "28th Last"
 msgstr "الثامن والعشرون من النهاية"
 
-#: incidence.cpp:1347
+#: incidence.cpp:1359
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "27th Last"
 msgstr "السابع والعشرون من النهاية"
 
-#: incidence.cpp:1348
+#: incidence.cpp:1360
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "26th Last"
 msgstr "السادس والعشرون من النهاية"
 
-#: incidence.cpp:1349
+#: incidence.cpp:1361
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "25th Last"
 msgstr "الخامس والعشرون من النهاية"
 
-#: incidence.cpp:1350
+#: incidence.cpp:1362
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "24th Last"
 msgstr "الرابع والعشرون من النهاية"
 
-#: incidence.cpp:1351
+#: incidence.cpp:1363
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "23rd Last"
 msgstr "الثالث والعشرون من النهاية"
 
-#: incidence.cpp:1352
+#: incidence.cpp:1364
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "22nd Last"
 msgstr "الثاني والعشرون من النهاية"
 
-#: incidence.cpp:1353
+#: incidence.cpp:1365
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "21st Last"
 msgstr "الحادي والعشرون من النهاية"
 
-#: incidence.cpp:1354
+#: incidence.cpp:1366
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "20th Last"
 msgstr "العشرون من النهاية"
 
-#: incidence.cpp:1355
+#: incidence.cpp:1367
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "19th Last"
 msgstr "التاسع عشر من النهاية"
 
-#: incidence.cpp:1356
+#: incidence.cpp:1368
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "18th Last"
 msgstr "الثامن عشر من النهاية"
 
-#: incidence.cpp:1357
+#: incidence.cpp:1369
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "17th Last"
 msgstr "السابع عشر من النهاية"
 
-#: incidence.cpp:1358
+#: incidence.cpp:1370
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "16th Last"
 msgstr "السادس عشر من النهاية"
 
-#: incidence.cpp:1359
+#: incidence.cpp:1371
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "15th Last"
 msgstr "الخامس عشر من النهاية"
 
-#: incidence.cpp:1360
+#: incidence.cpp:1372
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "14th Last"
 msgstr "الرابع عشر من النهاية"
 
-#: incidence.cpp:1361
+#: incidence.cpp:1373
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "13th Last"
 msgstr "الثالث عشر من النهاية"
 
-#: incidence.cpp:1362
+#: incidence.cpp:1374
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "12th Last"
 msgstr "الثاني عشر من النهاية"
 
-#: incidence.cpp:1363
+#: incidence.cpp:1375
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "11th Last"
 msgstr "الحادي عشر من النهاية"
 
-#: incidence.cpp:1364
+#: incidence.cpp:1376
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "10th Last"
 msgstr "العاشر من النهاية"
 
-#: incidence.cpp:1365
+#: incidence.cpp:1377
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "9th Last"
 msgstr "التاسع من النهاية"
 
-#: incidence.cpp:1366
+#: incidence.cpp:1378
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "8th Last"
 msgstr "الثامن من النهاية"
 
-#: incidence.cpp:1367
+#: incidence.cpp:1379
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "7th Last"
 msgstr "السابع من النهاية"
 
-#: incidence.cpp:1368
+#: incidence.cpp:1380
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "6th Last"
 msgstr "السادس من النهاية"
 
-#: incidence.cpp:1369
+#: incidence.cpp:1381
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "5th Last"
 msgstr "الخامس من النهاية"
 
-#: incidence.cpp:1370
+#: incidence.cpp:1382
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "4th Last"
 msgstr "الرابع من النهاية"
 
-#: incidence.cpp:1371
+#: incidence.cpp:1383
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "3rd Last"
 msgstr "الثالث من النهاية"
 
-#: incidence.cpp:1372
+#: incidence.cpp:1384
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "2nd Last"
 msgstr "الثاني من النهاية"
 
-#: incidence.cpp:1373
+#: incidence.cpp:1385
 msgctxt "KCalendarCore::IncidencePrivate|last day of the month"
 msgid "Last"
 msgstr "الأخير"
 
-#: incidence.cpp:1374
+#: incidence.cpp:1386
 msgctxt "KCalendarCore::IncidencePrivate|unknown day of the month"
 msgid "unknown"
 msgstr "مجهول"
 
-#: incidence.cpp:1375
+#: incidence.cpp:1387
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "1st"
 msgstr "الأول"
 
-#: incidence.cpp:1376
+#: incidence.cpp:1388
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "2nd"
 msgstr "الثاني"
 
-#: incidence.cpp:1377
+#: incidence.cpp:1389
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "3rd"
 msgstr "الثالث"
 
-#: incidence.cpp:1378
+#: incidence.cpp:1390
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "4th"
 msgstr "الرابع"
 
-#: incidence.cpp:1379
+#: incidence.cpp:1391
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "5th"
 msgstr "الخامس"
 
-#: incidence.cpp:1380
+#: incidence.cpp:1392
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "6th"
 msgstr "السادس"
 
-#: incidence.cpp:1381
+#: incidence.cpp:1393
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "7th"
 msgstr "السابع"
 
-#: incidence.cpp:1382
+#: incidence.cpp:1394
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "8th"
 msgstr "الثامن"
 
-#: incidence.cpp:1383
+#: incidence.cpp:1395
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "9th"
 msgstr "التاسع"
 
-#: incidence.cpp:1384
+#: incidence.cpp:1396
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "10th"
 msgstr "العاشر"
 
-#: incidence.cpp:1385
+#: incidence.cpp:1397
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "11th"
 msgstr "الحادي عشر"
 
-#: incidence.cpp:1386
+#: incidence.cpp:1398
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "12th"
 msgstr "الثاني عشر"
 
-#: incidence.cpp:1387
+#: incidence.cpp:1399
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "13th"
 msgstr "الثالث عشر"
 
-#: incidence.cpp:1388
+#: incidence.cpp:1400
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "14th"
 msgstr "الرابع عشر"
 
-#: incidence.cpp:1389
+#: incidence.cpp:1401
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "15th"
 msgstr "الخامس عشر"
 
-#: incidence.cpp:1390
+#: incidence.cpp:1402
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "16th"
 msgstr "السادس عشر"
 
-#: incidence.cpp:1391
+#: incidence.cpp:1403
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "17th"
 msgstr "السابع عشر"
 
-#: incidence.cpp:1392
+#: incidence.cpp:1404
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "18th"
 msgstr "الثامن عشر"
 
-#: incidence.cpp:1393
+#: incidence.cpp:1405
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "19th"
 msgstr "التاسع عشر"
 
-#: incidence.cpp:1394
+#: incidence.cpp:1406
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "20th"
 msgstr "العشرون"
 
-#: incidence.cpp:1395
+#: incidence.cpp:1407
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "21st"
 msgstr "الحادي والعشرون"
 
-#: incidence.cpp:1396
+#: incidence.cpp:1408
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "22nd"
 msgstr "الثاني والعشرون"
 
-#: incidence.cpp:1397
+#: incidence.cpp:1409
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "23rd"
 msgstr "الثالث والعشرون"
 
-#: incidence.cpp:1398
+#: incidence.cpp:1410
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "24th"
 msgstr "الرابع والعشرون"
 
-#: incidence.cpp:1399
+#: incidence.cpp:1411
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "25th"
 msgstr "الخامس والعشرون"
 
-#: incidence.cpp:1400
+#: incidence.cpp:1412
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "26th"
 msgstr "السادس والعشرون"
 
-#: incidence.cpp:1401
+#: incidence.cpp:1413
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "27th"
 msgstr "السابع والعشرون"
 
-#: incidence.cpp:1402
+#: incidence.cpp:1414
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "28th"
 msgstr "الثامن والعشرون"
 
-#: incidence.cpp:1403
+#: incidence.cpp:1415
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "29th"
 msgstr "التاسع والعشرون"
 
-#: incidence.cpp:1404
+#: incidence.cpp:1416
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "30th"
 msgstr "الثلاثون"
 
-#: incidence.cpp:1405
+#: incidence.cpp:1417
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "31st"
 msgstr "الحادي والثلاثون"
 
-#: incidence.cpp:1421
+#: incidence.cpp:1433
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N minutes until <end time>"
@@ -578,7 +578,7 @@ msgstr[3] "يتكرر كل %n دقائق حتى %1"
 msgstr[4] "يتكرر كل %n دقيقة حتى %1"
 msgstr[5] "يتكرر كل %n دقيقة حتى %1"
 
-#: incidence.cpp:1427
+#: incidence.cpp:1439
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n minutes"
@@ -590,7 +590,7 @@ msgstr[3] "يتكرر كل %n دقائق"
 msgstr[4] "يتكرر كل %n دقيقة"
 msgstr[5] "يتكرر كل %n دقيقة"
 
-#: incidence.cpp:1436
+#: incidence.cpp:1448
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N hours until <end time>"
@@ -603,7 +603,7 @@ msgstr[3] "يتكرر كل %n ساعات حتى %1"
 msgstr[4] "يتكرر كل %n ساعة حتى %1"
 msgstr[5] "يتكرر كل %n ساعة حتى %1"
 
-#: incidence.cpp:1441
+#: incidence.cpp:1453
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n hours"
@@ -615,7 +615,7 @@ msgstr[3] "يتكرر كل %n ساعات"
 msgstr[4] "يتكرر كل %n ساعة"
 msgstr[5] "يتكرر كل %n ساعة"
 
-#: incidence.cpp:1450
+#: incidence.cpp:1462
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Event recurs every N days until <end date>"
@@ -628,7 +628,7 @@ msgstr[3] "يتكرر كل %n أيام حتى %1"
 msgstr[4] "يتكرر كل %n يومًا حتى %1"
 msgstr[5] "يتكرر كل %n يوم حتى %1"
 
-#: incidence.cpp:1455
+#: incidence.cpp:1467
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Recurs every %n days"
@@ -640,12 +640,12 @@ msgstr[3] "يتكرر كل %n أيام"
 msgstr[4] "يتكرر كل %n يومًا"
 msgstr[5] "يتكرر كل %n يوم"
 
-#: incidence.cpp:1468
+#: incidence.cpp:1480
 msgctxt "KCalendarCore::IncidencePrivate|Recurs weekly on no days"
 msgid "no days"
 msgstr "بلا أي يوم"
 
-#: incidence.cpp:1475
+#: incidence.cpp:1487
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs weekly on [list of days] until end-"
@@ -659,7 +659,7 @@ msgstr[3] "يتكرر كل %n أسابيع يوم %1 حتى %2"
 msgstr[4] "يتكرر كل %n أسبوعًا يوم %1 حتى %2"
 msgstr[5] "يتكرر كل %n أسبوع يوم %1 حتى %2"
 
-#: incidence.cpp:1481
+#: incidence.cpp:1493
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|Recurs weekly on [list of days]"
 msgid "Recurs every %n weeks on %1"
@@ -671,7 +671,7 @@ msgstr[3] "يتكرر كل %n أسابيع يوم %1"
 msgstr[4] "يتكرر كل %n أسبوعًا يوم %1"
 msgstr[5] "يتكرر كل %n أسبوع يوم %1"
 
-#: incidence.cpp:1491
+#: incidence.cpp:1503
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N months on the [2nd~|3rd~|...] "
@@ -685,7 +685,7 @@ msgstr[3] "يتكرر كل %n أشهر في %1 %2 حتى %3"
 msgstr[4] "يتكرر كل %n شهرًا في %1 %2 حتى %3"
 msgstr[5] "يتكرر كل %n شهر في %1 %2 حتى %3"
 
-#: incidence.cpp:1500
+#: incidence.cpp:1512
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N months on the [2nd~|3rd~|...] "
@@ -699,7 +699,7 @@ msgstr[3] "يتكرر كل %n أشهر في %1 %2"
 msgstr[4] "يتكرر كل %n شهرًا في %1 %2"
 msgstr[5] "يتكرر كل %n شهر في %1 %2"
 
-#: incidence.cpp:1511
+#: incidence.cpp:1523
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs monthly on the [1st~|2nd~|...] day "
@@ -713,7 +713,7 @@ msgstr[3] "يتكرر كل %n أشهر في اليوم %1 حتى %2"
 msgstr[4] "يتكرر كل %n شهرًا في اليوم %1 حتى %2"
 msgstr[5] "يتكرر كل %n شهر في اليوم %1 حتى %2"
 
-#: incidence.cpp:1519
+#: incidence.cpp:1531
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs monthly on the [1st~|2nd~|...] day"
@@ -726,7 +726,7 @@ msgstr[3] "يتكرر كل %n أشهر في اليوم %1"
 msgstr[4] "يتكرر كل %n شهرًا في اليوم %1"
 msgstr[5] "يتكرر كل %n شهر في اليوم %1"
 
-#: incidence.cpp:1530
+#: incidence.cpp:1542
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs Every N years on month-name [1st~|"
@@ -740,7 +740,7 @@ msgstr[3] "يتكرر كل %n سنوات في %2 %1 حتى %3"
 msgstr[4] "يتكرر كل %n سنةً في %2 %1 حتى %3"
 msgstr[5] "يتكرر كل %n سنة في %2 %1 حتى %3"
 
-#: incidence.cpp:1540
+#: incidence.cpp:1552
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs Every N years on month-name [1st~|"
@@ -754,7 +754,7 @@ msgstr[3] "يتكرر كل %n سنوات في %2 %1"
 msgstr[4] "يتكرر كل %n سنةً في %2 %1"
 msgstr[5] "يتكرر كل %n سنة في %2 %1"
 
-#: incidence.cpp:1544 incidence.cpp:1547
+#: incidence.cpp:1556 incidence.cpp:1559
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs Every year on month-name [1st~|"
@@ -762,7 +762,7 @@ msgctxt ""
 msgid "Recurs yearly on %1 %2"
 msgstr "يتكرر سنويًّا في %2 %1"
 
-#: incidence.cpp:1558
+#: incidence.cpp:1570
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Recurs every N years on day N until end-date"
@@ -775,7 +775,7 @@ msgstr[3] "يتكرر كل %n سنوات في اليوم %1 حتى %2"
 msgstr[4] "يتكرر كل %n سنةً في اليوم %1 حتى %2"
 msgstr[5] "يتكرر كل %n سنة في اليوم %1 حتى %2"
 
-#: incidence.cpp:1564
+#: incidence.cpp:1576
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|Recurs every N YEAR[S] on day N"
 msgid "Recurs every %n years on day %1"
@@ -787,7 +787,7 @@ msgstr[3] "يتكرر كل %n سنوات في اليوم %1"
 msgstr[4] "يتكرر كل %n سنةً في اليوم %1"
 msgstr[5] "يتكرر كل %n سنة في اليوم %1"
 
-#: incidence.cpp:1575
+#: incidence.cpp:1587
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Every N years on the [2nd~|3rd~|...] "
@@ -801,7 +801,7 @@ msgstr[3] "كل %n سنوات في %1 %2 من %3 حتى %4"
 msgstr[4] "كل %n سنةً في %1 %2 من %3 حتى %4"
 msgstr[5] "كل %n سنة في %1 %2 من %3 حتى %4"
 
-#: incidence.cpp:1587
+#: incidence.cpp:1599
 #, qt-format
 msgctxt ""
 "KCalendarCore::IncidencePrivate|Every N years on the [2nd~|3rd~|...] "
@@ -815,18 +815,18 @@ msgstr[3] "كل %n سنوات في %1 %2 من %3"
 msgstr[4] "كل %n سنةً في %1 %2 من %3"
 msgstr[5] "كل %n سنة في %1 %2 من %3"
 
-#: incidence.cpp:1597
+#: incidence.cpp:1609
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "Incidence recurs"
 msgstr "الحدوث يتكرّر"
 
-#: incidence.cpp:1610
+#: incidence.cpp:1622
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "minute %1"
 msgstr "الدقيقة %1"
 
-#: incidence.cpp:1654
+#: incidence.cpp:1666
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "%n days"
@@ -838,12 +838,12 @@ msgstr[3] "%n أيام"
 msgstr[4] "%n يومًا"
 msgstr[5] "%n يوم"
 
-#: incidence.cpp:1685
+#: incidence.cpp:1697
 msgctxt "KCalendarCore::IncidencePrivate|ellipsis"
 msgid "…"
 msgstr "…"
 
-#: incidence.cpp:1687
+#: incidence.cpp:1699
 #, qt-format
 msgctxt "KCalendarCore::IncidencePrivate|"
 msgid "%1 (excluding %2)"
