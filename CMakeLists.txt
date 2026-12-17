@@ -49,7 +49,6 @@ set(EXCLUDE_DEPRECATED_BEFORE_AND_AT
 )
 option(USE_QML "Build QML plugin" ON)
 
-set(KCALENDARCORE_LIB_VERSION ${KF_VERSION})
 set(kcalendarcore_version_header "${KCalendarCore_BINARY_DIR}/src/kcalendarcore_version.h")
 ecm_setup_version(PROJECT VARIABLE_PREFIX KCALENDARCORE
   VERSION_HEADER "${kcalendarcore_version_header}"
