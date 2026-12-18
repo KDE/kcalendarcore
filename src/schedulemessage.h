@@ -121,7 +121,7 @@ public:
     /*!
       Returns the iTIP method associated with this message.
     */
-    Q_REQUIRED_RESULT iTIPMethod method() const;
+    [[nodiscard]] iTIPMethod method() const;
 
     /*!
       Returns a machine-readable (not translatable) name for a iTIP method.
@@ -129,17 +129,17 @@ public:
       \a method an iTIPMethod.
 
     */
-    Q_REQUIRED_RESULT static QString methodName(iTIPMethod method);
+    [[nodiscard]] static QString methodName(iTIPMethod method);
 
     /*!
       Returns the status of this message.
     */
-    Q_REQUIRED_RESULT Status status() const;
+    [[nodiscard]] Status status() const;
 
     /*!
       Returns the error message if there is any.
     */
-    Q_REQUIRED_RESULT QString error() const;
+    [[nodiscard]] QString error() const;
 
 private:
     //@cond PRIVATE

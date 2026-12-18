@@ -160,9 +160,9 @@ public:
 
     /*! Return the start date/time of the recurrence (Time for all-day recurrences will be 0:00).
      Returns the current start/time of the recurrence. */
-    Q_REQUIRED_RESULT QDateTime startDateTime() const;
+    [[nodiscard]] QDateTime startDateTime() const;
     /*! Return the start date/time of the recurrence */
-    Q_REQUIRED_RESULT QDate startDate() const;
+    [[nodiscard]] QDate startDate() const;
     /*!
        Sets the start of the recurrence.
 
@@ -182,7 +182,7 @@ public:
        called with a date-only or date/time parameter.
        Returns whether the recurrence has a time (false) or it is just a date (true).
      */
-    Q_REQUIRED_RESULT bool allDay() const;
+    [[nodiscard]] bool allDay() const;
     /*!
        Sets whether the dtstart is a all-day (i.e. has no time attached)
 
@@ -199,18 +199,18 @@ public:
     /*!
        Returns true if the recurrence is read-only, or false if it can be changed.
      */
-    Q_REQUIRED_RESULT bool recurReadOnly() const;
+    [[nodiscard]] bool recurReadOnly() const;
 
     /*!
        Returns whether the event recurs at all.
      */
-    Q_REQUIRED_RESULT bool recurs() const;
+    [[nodiscard]] bool recurs() const;
 
     /*!
        Returns the event's recurrence status.  See the enumeration at the top
        of this file for possible values.
      */
-    Q_REQUIRED_RESULT ushort recurrenceType() const;
+    [[nodiscard]] ushort recurrenceType() const;
 
     /*!
      * Returns the recurrence status for a recurrence rule.
@@ -262,7 +262,7 @@ public:
      * \a timeZone timeZone for \a date
      *
      */
-    Q_REQUIRED_RESULT TimeList recurTimesOn(const QDate &date, const QTimeZone &timeZone) const;
+    [[nodiscard]] TimeList recurTimesOn(const QDate &date, const QTimeZone &timeZone) const;
 
     /*!
      * Returns a list of all the times at which the recurrence will occur
@@ -279,7 +279,7 @@ public:
      *
      * Returns list of date/time values
      */
-    Q_REQUIRED_RESULT QList<QDateTime> timesInInterval(const QDateTime &start, const QDateTime &end) const;
+    [[nodiscard]] QList<QDateTime> timesInInterval(const QDateTime &start, const QDateTime &end) const;
 
     /*!
      * Returns the start date/time of the earliest recurrence with a start date/time after
@@ -291,7 +291,7 @@ public:
      * Returns start date/time of next recurrence (strictly later than the given
      *         QDateTime), or invalid date if none.
      */
-    Q_REQUIRED_RESULT QDateTime getNextDateTime(const QDateTime &preDateTime) const;
+    [[nodiscard]] QDateTime getNextDateTime(const QDateTime &preDateTime) const;
 
     /*!
      * Returns the date and time of the last previous recurrence, before the specified date/time.
@@ -303,10 +303,10 @@ public:
      * Returns date/time of previous recurrence (strictly earlier than the given
      *         QDateTime), or invalid date if none.
      */
-    Q_REQUIRED_RESULT QDateTime getPreviousDateTime(const QDateTime &afterDateTime) const;
+    [[nodiscard]] QDateTime getPreviousDateTime(const QDateTime &afterDateTime) const;
 
     /*! Returns frequency of recurrence, in terms of the recurrence time period type. */
-    Q_REQUIRED_RESULT int frequency() const;
+    [[nodiscard]] int frequency() const;
 
     /*! Sets the frequency of recurrence to \a freq, in terms of the recurrence time period type. */
     void setFrequency(int freq);
@@ -315,7 +315,7 @@ public:
      * Returns -1 if the event recurs infinitely, 0 if the end date is set,
      * otherwise the total number of recurrences, including the initial occurrence.
      */
-    Q_REQUIRED_RESULT int duration() const;
+    [[nodiscard]] int duration() const;
 
     /*!
      * Sets the total number of times the event is to occur to \a duration, including both the
@@ -327,25 +327,25 @@ public:
      * Returns the number of recurrences up to and including the date/time specified.
      * \warning This function can be very time consuming - use it sparingly!
      */
-    Q_REQUIRED_RESULT int durationTo(const QDateTime &dt) const;
+    [[nodiscard]] int durationTo(const QDateTime &dt) const;
 
     /*!
      * Returns the number of recurrences up to and including the \a date specified.
      * \warning This function can be very time consuming - use it sparingly!
      */
-    Q_REQUIRED_RESULT int durationTo(const QDate &date) const;
+    [[nodiscard]] int durationTo(const QDate &date) const;
 
     /*!
      * Returns the date/time of the last recurrence.
      * An invalid date is returned if the recurrence has no end.
      */
-    Q_REQUIRED_RESULT QDateTime endDateTime() const;
+    [[nodiscard]] QDateTime endDateTime() const;
 
     /*!
      * Returns the date of the last recurrence.
      * An invalid date is returned if the recurrence has no end.
      */
-    Q_REQUIRED_RESULT QDate endDate() const;
+    [[nodiscard]] QDate endDate() const;
 
     /*!
      * Sets the date of the last recurrence. The end time is set to the recurrence start time.
@@ -482,7 +482,7 @@ public:
     int weekStart() const;
 
     /*! Returns week day mask (bit 0 = Monday). */
-    Q_REQUIRED_RESULT QBitArray days() const; // Emulate the old behavior
+    [[nodiscard]] QBitArray days() const; // Emulate the old behavior
 
     /*!
         Sets an event to recur monthly. By default infinite recurrence is used.
@@ -531,11 +531,11 @@ public:
     void setMonthlyDate(const QList<int> &monthlyDays);
 
     /*! Returns list of day positions in months. */
-    Q_REQUIRED_RESULT QList<RecurrenceRule::WDayPos> monthPositions() const;
+    [[nodiscard]] QList<RecurrenceRule::WDayPos> monthPositions() const;
 
     // Emulate old behavior
     /*! Returns list of day numbers of a  month. */
-    Q_REQUIRED_RESULT QList<int> monthDays() const;
+    [[nodiscard]] QList<int> monthDays() const;
 
     /*!
        Sets an event to recur yearly. By default, this will recur every year
@@ -634,7 +634,7 @@ public:
      *         60, this means the recurrence happens on day 60 of the year, i.e.
      *         on Feb 29 in leap years and March 1 in non-leap years.
      */
-    Q_REQUIRED_RESULT QList<int> yearDays() const;
+    [[nodiscard]] QList<int> yearDays() const;
 
     /*!
      * Returns the dates within a yearly recurrence.
@@ -644,7 +644,7 @@ public:
      *         yearlyMonths(). If this list is empty, the month of the start
      *         date is used.
      */
-    Q_REQUIRED_RESULT QList<int> yearDates() const;
+    [[nodiscard]] QList<int> yearDates() const;
 
     /*!
      * Returns the months within a yearly recurrence.
@@ -655,7 +655,7 @@ public:
      *         through yearlyPositions() if they are given as positions within the
      *         month. If none is specified, the date of the start date is used.
      */
-    Q_REQUIRED_RESULT QList<int> yearMonths() const;
+    [[nodiscard]] QList<int> yearMonths() const;
 
     /*!
      * Returns the positions within a yearly recurrence.
@@ -666,7 +666,7 @@ public:
      *         Friday in the given months, otherwise as third Friday of the
      *         year.
      */
-    Q_REQUIRED_RESULT QList<RecurrenceRule::WDayPos> yearPositions() const;
+    [[nodiscard]] QList<RecurrenceRule::WDayPos> yearPositions() const;
 
     /*!
       Debug output.
@@ -674,7 +674,7 @@ public:
     void dump() const;
 
     // RRULE
-    Q_REQUIRED_RESULT RecurrenceRule::List rRules() const;
+    [[nodiscard]] RecurrenceRule::List rRules() const;
     /*!
       Add a recurrence rule to the recurrence.
 
@@ -703,7 +703,7 @@ public:
     void deleteRRule(RecurrenceRule *rrule);
 
     // EXRULE
-    Q_REQUIRED_RESULT RecurrenceRule::List exRules() const;
+    [[nodiscard]] RecurrenceRule::List exRules() const;
 
     /*!
       Add an exception rule to the recurrence.
@@ -733,8 +733,8 @@ public:
     void deleteExRule(RecurrenceRule *exrule);
 
     // RDATE
-    Q_REQUIRED_RESULT QList<QDateTime> rDateTimes() const;
-    Q_REQUIRED_RESULT DateList rDates() const;
+    [[nodiscard]] QList<QDateTime> rDateTimes() const;
+    [[nodiscard]] DateList rDates() const;
     /*!
       Inquire if the given RDATE is associated to a PERIOD.
 
@@ -743,7 +743,7 @@ public:
       Returns a Period, invalid if there is no period associated to \a rdate.
       \since 5.87
      */
-    Q_REQUIRED_RESULT Period rDateTimePeriod(const QDateTime &rdate) const;
+    [[nodiscard]] Period rDateTimePeriod(const QDateTime &rdate) const;
     void setRDateTimes(const QList<QDateTime> &rdates);
     void setRDates(const DateList &rdates);
     void addRDateTime(const QDateTime &rdate);
@@ -761,8 +761,8 @@ public:
     void addRDateTimePeriod(const Period &period);
 
     // ExDATE
-    Q_REQUIRED_RESULT QList<QDateTime> exDateTimes() const;
-    Q_REQUIRED_RESULT DateList exDates() const;
+    [[nodiscard]] QList<QDateTime> exDateTimes() const;
+    [[nodiscard]] DateList exDates() const;
     void setExDateTimes(const QList<QDateTime> &exdates);
     void setExDates(const DateList &exdates);
     void addExDateTime(const QDateTime &exdate);

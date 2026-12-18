@@ -106,7 +106,7 @@ public:
       Returns Property value, or QString() if (and only if) the property
       does not exist.
     */
-    Q_REQUIRED_RESULT QString customProperty(const QByteArray &app, const QByteArray &key) const;
+    [[nodiscard]] QString customProperty(const QByteArray &app, const QByteArray &key) const;
 
     /*!
       Validate and return the full name of a custom calendar property.
@@ -118,7 +118,7 @@ public:
       Returns Full property name, or empty string if it would contain invalid
               characters
     */
-    Q_REQUIRED_RESULT static QByteArray customPropertyName(const QByteArray &app, const QByteArray &key);
+    [[nodiscard]] static QByteArray customPropertyName(const QByteArray &app, const QByteArray &key);
 
     /*!
       Create or modify a non-KDE or non-standard custom calendar property.
@@ -154,7 +154,7 @@ public:
       Returns Property value, or QString() if (and only if) the property
       does not exist.
     */
-    Q_REQUIRED_RESULT QString nonKDECustomProperty(const QByteArray &name) const;
+    [[nodiscard]] QString nonKDECustomProperty(const QByteArray &name) const;
 
     /*!
       Return the parameters of a non-KDE or non-standard custom
@@ -165,7 +165,7 @@ public:
       Returns The parameters for the given property. Empty string is
       returned if none are set.
     */
-    Q_REQUIRED_RESULT QString nonKDECustomPropertyParameters(const QByteArray &name) const;
+    [[nodiscard]] QString nonKDECustomPropertyParameters(const QByteArray &name) const;
 
     /*!
       Initialise the alarm's custom calendar properties to the specified
@@ -181,7 +181,7 @@ public:
       Returns all custom calendar property key/value pairs.
       \sa setCustomProperties().
     */
-    Q_REQUIRED_RESULT QMap<QByteArray, QString> customProperties() const;
+    [[nodiscard]] QMap<QByteArray, QString> customProperties() const;
 
     /*!
       Assignment operator.

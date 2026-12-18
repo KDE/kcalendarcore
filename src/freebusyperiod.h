@@ -127,7 +127,7 @@ public:
       Returns the period summary.
       \sa setSummary()
     */
-    Q_REQUIRED_RESULT QString summary() const;
+    [[nodiscard]] QString summary() const;
 
     /*!
       Sets the period location.
@@ -142,7 +142,7 @@ public:
       Returns the period location.
       \sa setLocation()
     */
-    Q_REQUIRED_RESULT QString location() const;
+    [[nodiscard]] QString location() const;
 
     /*!
       Sets the free/busy type.
@@ -159,7 +159,7 @@ public:
       \sa setType().
       \since 5.0
     */
-    Q_REQUIRED_RESULT FreeBusyType type() const;
+    [[nodiscard]] FreeBusyType type() const;
 
 private:
     //@cond PRIVATE

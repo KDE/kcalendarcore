@@ -107,12 +107,12 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Event::List rawEvents(EventSortField sortField = EventSortUnsorted, SortDirection sortDirection = SortDirectionAscending) const override;
+    [[nodiscard]] Event::List rawEvents(EventSortField sortField = EventSortUnsorted, SortDirection sortDirection = SortDirectionAscending) const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Event::List rawEvents(const QDate &start, const QDate &end, const QTimeZone &timeZone = {}, bool inclusive = false) const override;
+    [[nodiscard]] Event::List rawEvents(const QDate &start, const QDate &end, const QTimeZone &timeZone = {}, bool inclusive = false) const override;
 
     /*!
       Returns an unfiltered list of all Events which occur on the given date.
@@ -128,10 +128,10 @@ public:
 
       Returns the list of unfiltered Events occurring on the specified QDate.
     */
-    Q_REQUIRED_RESULT Event::List rawEventsForDate(const QDate &date,
-                                                   const QTimeZone &timeZone = {},
-                                                   EventSortField sortField = EventSortUnsorted,
-                                                   SortDirection sortDirection = SortDirectionAscending) const override;
+    [[nodiscard]] Event::List rawEventsForDate(const QDate &date,
+                                               const QTimeZone &timeZone = {},
+                                               EventSortField sortField = EventSortUnsorted,
+                                               SortDirection sortDirection = SortDirectionAscending) const override;
 
     /*!
      * Returns an incidence by \a identifier.
@@ -143,14 +143,14 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Event::Ptr event(const QString &uid, const QDateTime &recurrenceId = {}) const override;
+    [[nodiscard]] Event::Ptr event(const QString &uid, const QDateTime &recurrenceId = {}) const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Event::List eventInstances(const Incidence::Ptr &event,
-                                                 EventSortField sortField = EventSortUnsorted,
-                                                 SortDirection sortDirection = SortDirectionAscending) const override;
+    [[nodiscard]] Event::List eventInstances(const Incidence::Ptr &event,
+                                             EventSortField sortField = EventSortUnsorted,
+                                             SortDirection sortDirection = SortDirectionAscending) const override;
 
     // To-do Specific Methods //
 
@@ -172,27 +172,27 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Todo::List rawTodos(TodoSortField sortField = TodoSortUnsorted, SortDirection sortDirection = SortDirectionAscending) const override;
+    [[nodiscard]] Todo::List rawTodos(TodoSortField sortField = TodoSortUnsorted, SortDirection sortDirection = SortDirectionAscending) const override;
 
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT Todo::List rawTodos(const QDate &start, const QDate &end, const QTimeZone &timeZone = {}, bool inclusive = false) const override;
+    [[nodiscard]] Todo::List rawTodos(const QDate &start, const QDate &end, const QTimeZone &timeZone = {}, bool inclusive = false) const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Todo::List rawTodosForDate(const QDate &date) const override;
+    [[nodiscard]] Todo::List rawTodosForDate(const QDate &date) const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Todo::Ptr todo(const QString &uid, const QDateTime &recurrenceId = {}) const override;
+    [[nodiscard]] Todo::Ptr todo(const QString &uid, const QDateTime &recurrenceId = {}) const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Todo::List
+    [[nodiscard]] Todo::List
     todoInstances(const Incidence::Ptr &todo, TodoSortField sortField = TodoSortUnsorted, SortDirection sortDirection = SortDirectionAscending) const override;
 
     // Journal Specific Methods //
@@ -215,13 +215,13 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Journal::List rawJournals(JournalSortField sortField = JournalSortUnsorted,
-                                                SortDirection sortDirection = SortDirectionAscending) const override;
+    [[nodiscard]] Journal::List rawJournals(JournalSortField sortField = JournalSortUnsorted,
+                                            SortDirection sortDirection = SortDirectionAscending) const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Journal::List rawJournalsForDate(const QDate &date) const override;
+    [[nodiscard]] Journal::List rawJournalsForDate(const QDate &date) const override;
 
     /*!
       \reimp
@@ -232,16 +232,16 @@ public:
       \reimp
                                           JournalSortField, SortDirection)const
     */
-    Q_REQUIRED_RESULT Journal::List journalInstances(const Incidence::Ptr &journal,
-                                                     JournalSortField sortField = JournalSortUnsorted,
-                                                     SortDirection sortDirection = SortDirectionAscending) const override;
+    [[nodiscard]] Journal::List journalInstances(const Incidence::Ptr &journal,
+                                                 JournalSortField sortField = JournalSortUnsorted,
+                                                 SortDirection sortDirection = SortDirectionAscending) const override;
 
     // Alarm Specific Methods //
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT Alarm::List alarms(const QDateTime &from, const QDateTime &to, bool excludeBlockedAlarms = false) const override;
+    [[nodiscard]] Alarm::List alarms(const QDateTime &from, const QDateTime &to, bool excludeBlockedAlarms = false) const override;
 
     /*!
       Return true if the memory calendar is updating the lastModified field

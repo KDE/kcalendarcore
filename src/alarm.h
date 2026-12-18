@@ -151,7 +151,7 @@ public:
 
       \sa setParent()
     */
-    Q_REQUIRED_RESULT QString parentUid() const;
+    [[nodiscard]] QString parentUid() const;
 
     /*!
       Sets the type for this alarm to \a type.
@@ -169,7 +169,7 @@ public:
 
       \sa setType()
     */
-    Q_REQUIRED_RESULT Type type() const;
+    [[nodiscard]] Type type() const;
 
     /*!
       Sets the Display type for this alarm.
@@ -198,7 +198,7 @@ public:
 
       \sa setDisplayAlarm(), setText()
     */
-    Q_REQUIRED_RESULT QString text() const;
+    [[nodiscard]] QString text() const;
 
     /*!
       Sets the Audio type for this alarm and the name of the audio file
@@ -228,7 +228,7 @@ public:
 
       \sa setAudioAlarm(), setAudioFile()
     */
-    Q_REQUIRED_RESULT QString audioFile() const;
+    [[nodiscard]] QString audioFile() const;
 
     /*!
       Sets the Procedure type for this alarm and the program (with arguments)
@@ -263,7 +263,7 @@ public:
       \sa setProcedureAlarm(), setProgramFile(),
       setProgramArguments(), programArguments()
     */
-    Q_REQUIRED_RESULT QString programFile() const;
+    [[nodiscard]] QString programFile() const;
 
     /*!
       Sets the program arguments string when the alarm is triggered.
@@ -283,7 +283,7 @@ public:
       \sa setProcedureAlarm(), setProgramFile(), programFile(),
       setProgramArguments()
     */
-    Q_REQUIRED_RESULT QString programArguments() const;
+    [[nodiscard]] QString programArguments() const;
 
     /*!
       Sets the Email type for this alarm and the email \a subject, \a text,
@@ -346,7 +346,7 @@ public:
 
       \sa addMailAddress(), setMailAddress(), setMailAddresses()
     */
-    Q_REQUIRED_RESULT Person::List mailAddresses() const;
+    [[nodiscard]] Person::List mailAddresses() const;
 
     /*!
       Sets the subject line of a mail message for an Email alarm type.
@@ -366,7 +366,7 @@ public:
 
       \sa setMailSubject()
     */
-    Q_REQUIRED_RESULT QString mailSubject() const;
+    [[nodiscard]] QString mailSubject() const;
 
     /*!
       Sets the filename to attach to a mail message for an Email alarm type.
@@ -409,7 +409,7 @@ public:
 
       \sa addMailAttachment(), setMailAttachment(), setMailAttachments()
     */
-    Q_REQUIRED_RESULT QStringList mailAttachments() const;
+    [[nodiscard]] QStringList mailAttachments() const;
 
     /*!
       Sets the body text for an Email alarm type.
@@ -429,7 +429,7 @@ public:
 
       \sa setMailText()
     */
-    Q_REQUIRED_RESULT QString mailText() const;
+    [[nodiscard]] QString mailText() const;
 
     /*!
       Sets the trigger time of the alarm.
@@ -445,7 +445,7 @@ public:
 
       \sa setTime()
     */
-    Q_REQUIRED_RESULT QDateTime time() const;
+    [[nodiscard]] QDateTime time() const;
 
     /*!
       Returns the next alarm trigger date/time after given date/time.
@@ -457,7 +457,7 @@ public:
 
       \sa nextRepetition()
     */
-    Q_REQUIRED_RESULT QDateTime nextTime(const QDateTime &preTime, bool ignoreRepetitions = false) const;
+    [[nodiscard]] QDateTime nextTime(const QDateTime &preTime, bool ignoreRepetitions = false) const;
 
     /*!
       Returns the date/time when the last repetition of the alarm goes off.
@@ -465,12 +465,12 @@ public:
 
       \sa setTime()
     */
-    Q_REQUIRED_RESULT QDateTime endTime() const;
+    [[nodiscard]] QDateTime endTime() const;
 
     /*!
       Returns true if the alarm has a trigger date/time.
     */
-    Q_REQUIRED_RESULT bool hasTime() const;
+    [[nodiscard]] bool hasTime() const;
 
     /*!
       Sets the alarm offset relative to the start of the parent Incidence.
@@ -489,7 +489,7 @@ public:
 
       \sa setStartOffset(), hasStartOffset()
     */
-    Q_REQUIRED_RESULT Duration startOffset() const;
+    [[nodiscard]] Duration startOffset() const;
 
     /*!
       Returns whether the alarm is defined in terms of an offset relative
@@ -516,7 +516,7 @@ public:
 
       \sa setEndOffset(), hasEndOffset()
     */
-    Q_REQUIRED_RESULT Duration endOffset() const;
+    [[nodiscard]] Duration endOffset() const;
 
     /*!
       Returns whether the alarm is defined in terms of an offset relative
@@ -558,7 +558,7 @@ public:
 
       \sa setSnoozeTime()
     */
-    Q_REQUIRED_RESULT Duration snoozeTime() const;
+    [[nodiscard]] Duration snoozeTime() const;
 
     /*!
       Sets how many times an alarm is to repeat itself after its initial
@@ -576,7 +576,7 @@ public:
 
       \sa setRepeatCount()
     */
-    Q_REQUIRED_RESULT int repeatCount() const;
+    [[nodiscard]] int repeatCount() const;
 
     /*!
       Returns the date/time of the alarm's initial occurrence or its next
@@ -589,7 +589,7 @@ public:
 
       \sa previousRepetition()
     */
-    Q_REQUIRED_RESULT QDateTime nextRepetition(const QDateTime &preTime) const;
+    [[nodiscard]] QDateTime nextRepetition(const QDateTime &preTime) const;
 
     /*!
       Returns the date/time of the alarm's latest repetition or, if none,
@@ -604,13 +604,13 @@ public:
 
       \sa nextRepetition()
     */
-    Q_REQUIRED_RESULT QDateTime previousRepetition(const QDateTime &afterTime) const;
+    [[nodiscard]] QDateTime previousRepetition(const QDateTime &afterTime) const;
 
     /*!
       Returns the interval between the alarm's initial occurrence and
       its final repetition.
     */
-    Q_REQUIRED_RESULT Duration duration() const;
+    [[nodiscard]] Duration duration() const;
 
     /*!
       Toggles the alarm status, i.e, an enable alarm becomes disabled
@@ -634,7 +634,7 @@ public:
 
       \sa setEnabled(), toggleAlarm()
     */
-    Q_REQUIRED_RESULT bool enabled() const;
+    [[nodiscard]] bool enabled() const;
 
     /*!
       Set if the location radius for the alarm has been defined.
@@ -650,7 +650,7 @@ public:
 
       \sa setLocationRadius()
     */
-    Q_REQUIRED_RESULT bool hasLocationRadius() const;
+    [[nodiscard]] bool hasLocationRadius() const;
 
     /*!
       Set location radius for the alarm. This means that alarm will be
@@ -668,7 +668,7 @@ public:
 
       \sa setLocationRadius()
     */
-    Q_REQUIRED_RESULT int locationRadius() const;
+    [[nodiscard]] int locationRadius() const;
 
 protected:
     /*!

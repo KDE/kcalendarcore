@@ -525,12 +525,12 @@ public:
       Returns the unique id (\l uid) for the incidence.
       \sa setUid()
     */
-    Q_REQUIRED_RESULT QString uid() const;
+    [[nodiscard]] QString uid() const;
 
     /*!
       Returns the uri for the incidence, of form urn:x-ical:\<uid\>
     */
-    Q_REQUIRED_RESULT QUrl uri() const;
+    [[nodiscard]] QUrl uri() const;
 
     /*!
       Sets the time the incidence was last modified to \a lm.
@@ -546,7 +546,7 @@ public:
       Returns the time the incidence was last modified.
       \sa setLastModified()
     */
-    Q_REQUIRED_RESULT QDateTime lastModified() const;
+    [[nodiscard]] QDateTime lastModified() const;
 
     /*!
       Sets the organizer for the incidence.
@@ -588,7 +588,7 @@ public:
       Returns true the object is read-only; false otherwise.
       \sa setReadOnly()
     */
-    Q_REQUIRED_RESULT bool isReadOnly() const;
+    [[nodiscard]] bool isReadOnly() const;
 
     /*!
       Sets the incidence's starting date/time with a QDateTime.
@@ -618,7 +618,7 @@ public:
       Returns the length of the incidence duration.
       \sa setDuration()
     */
-    Q_REQUIRED_RESULT Duration duration() const;
+    [[nodiscard]] Duration duration() const;
 
     /*!
       Sets if the incidence has a duration.
@@ -633,14 +633,14 @@ public:
       Returns true if the incidence has a duration; false otherwise.
       \sa setHasDuration()
     */
-    Q_REQUIRED_RESULT bool hasDuration() const;
+    [[nodiscard]] bool hasDuration() const;
 
     /*!
       Returns true or false depending on whether the incidence is all-day.
       i.e. has a date but no time attached to it.
       \sa setAllDay()
     */
-    Q_REQUIRED_RESULT bool allDay() const;
+    [[nodiscard]] bool allDay() const;
 
     /*!
       Sets whether the incidence is all-day, i.e. has a date but no time
@@ -689,7 +689,7 @@ public:
       Returns true if match found, false otherwise.
       \sa addComment().
      */
-    Q_REQUIRED_RESULT bool removeComment(const QString &comment);
+    [[nodiscard]] bool removeComment(const QString &comment);
 
     /*!
       Deletes all incidence comments.
@@ -699,7 +699,7 @@ public:
     /*!
       Returns all incidence comments as a list of strings.
     */
-    Q_REQUIRED_RESULT QStringList comments() const;
+    [[nodiscard]] QStringList comments() const;
 
     /*!
       Adds a contact to thieincidence. Does not add a linefeed character; simply
@@ -720,7 +720,7 @@ public:
       Returns true if match found, false otherwise.
       \sa addContact().
      */
-    Q_REQUIRED_RESULT bool removeContact(const QString &contact);
+    [[nodiscard]] bool removeContact(const QString &contact);
 
     /*!
       Deletes all incidence contacts.
@@ -730,7 +730,7 @@ public:
     /*!
       Returns all incidence contacts as a list of strings.
     */
-    Q_REQUIRED_RESULT QStringList contacts() const;
+    [[nodiscard]] QStringList contacts() const;
 
     /*!
       Add Attendee to this incidence.
@@ -762,12 +762,12 @@ public:
       Returns a list of incidence attendees.
       All pointers in the list are valid.
     */
-    Q_REQUIRED_RESULT Attendee::List attendees() const;
+    [[nodiscard]] Attendee::List attendees() const;
 
     /*!
       Returns the number of incidence attendees.
     */
-    Q_REQUIRED_RESULT int attendeeCount() const;
+    [[nodiscard]] int attendeeCount() const;
 
     /*!
       Returns the attendee with the specified email address.
@@ -821,7 +821,7 @@ public:
       \sa setUrl()
       \since 4.12
     */
-    Q_REQUIRED_RESULT QUrl url() const;
+    [[nodiscard]] QUrl url() const;
 
     /*!
       Register observer. The observer is notified when the observed object
@@ -925,7 +925,7 @@ public:
      *
      * \since 4.12
      */
-    Q_REQUIRED_RESULT static quint32 magicSerializationIdentifier();
+    [[nodiscard]] static quint32 magicSerializationIdentifier();
 
 protected:
     /*!

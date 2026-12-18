@@ -110,15 +110,15 @@ public:
     /*!
       Returns true if the recurrence is read-only; false if it can be changed.
     */
-    Q_REQUIRED_RESULT bool isReadOnly() const;
+    [[nodiscard]] bool isReadOnly() const;
 
     /*!
       Returns the event's recurrence status.  See the enumeration at the top
       of this file for possible values.
     */
-    Q_REQUIRED_RESULT bool recurs() const;
+    [[nodiscard]] bool recurs() const;
     void setRecurrenceType(PeriodType period);
-    Q_REQUIRED_RESULT PeriodType recurrenceType() const;
+    [[nodiscard]] PeriodType recurrenceType() const;
 
     /*! Turns off recurrence for the event. */
     void clear();
@@ -126,7 +126,7 @@ public:
     /*!
       Returns the recurrence frequency, in terms of the recurrence time period type.
     */
-    Q_REQUIRED_RESULT uint frequency() const;
+    [[nodiscard]] uint frequency() const;
 
     /*!
       Sets the recurrence frequency to \a freq, in terms of the recurrence time period type.
@@ -138,7 +138,7 @@ public:
       Note that the recurrence does not necessarily occur on the start date/time.
       For this to happen, it must actually match the rule.
     */
-    Q_REQUIRED_RESULT QDateTime startDt() const;
+    [[nodiscard]] QDateTime startDt() const;
 
     /*!
       Sets the recurrence start date/time.
@@ -157,7 +157,7 @@ public:
 
     /*! Returns whether the start date has no time associated. All-Day
         means -- according to rfc2445 -- that the event has no time associate. */
-    Q_REQUIRED_RESULT bool allDay() const;
+    [[nodiscard]] bool allDay() const;
 
     /*! Sets whether the dtstart is all-day (i.e. has no time attached)
      *
@@ -173,7 +173,7 @@ public:
      * or false if there is no recurrence or its end date cannot be determined.
      *
      */
-    Q_REQUIRED_RESULT QDateTime endDt(bool *result = nullptr) const;
+    [[nodiscard]] QDateTime endDt(bool *result = nullptr) const;
 
     /*! Sets the date and time of the last recurrence.
      *
@@ -186,17 +186,17 @@ public:
      * Returns -1 if the event recurs infinitely, 0 if the end date is set,
      * otherwise the total number of recurrences, including the initial occurrence.
      */
-    Q_REQUIRED_RESULT int duration() const;
+    [[nodiscard]] int duration() const;
 
     /*! Sets the total number of times the event is to occur to \a duration, including both the
      * first and last. */
     void setDuration(int duration);
 
     /*! Returns the number of recurrences up to and including the date/time specified. */
-    Q_REQUIRED_RESULT int durationTo(const QDateTime &dt) const;
+    [[nodiscard]] int durationTo(const QDateTime &dt) const;
 
     /*! Returns the number of recurrences up to and including the \a date specified. */
-    Q_REQUIRED_RESULT int durationTo(const QDate &date) const;
+    [[nodiscard]] int durationTo(const QDate &date) const;
 
     /*!
       Shift the times of the rule so that they appear at the same clock
@@ -224,7 +224,7 @@ public:
      * \a timeZone time specification for \a date
      *
      */
-    Q_REQUIRED_RESULT bool recursOn(const QDate &date, const QTimeZone &timeZone) const;
+    [[nodiscard]] bool recursOn(const QDate &date, const QTimeZone &timeZone) const;
 
     /*! Returns true if the date/time specified is one at which the event will
      * recur. Times are rounded down to the nearest minute to determine the result.
@@ -233,7 +233,7 @@ public:
      * \a dt the date+time to check for recurrency
      *
      */
-    Q_REQUIRED_RESULT bool recursAt(const QDateTime &dt) const;
+    [[nodiscard]] bool recursAt(const QDateTime &dt) const;
 
     /*!
         Returns true if the date matches the rules. It does not necessarily
@@ -244,7 +244,7 @@ public:
         \a dt the date+time to check for matching the rules
 
      */
-    Q_REQUIRED_RESULT bool dateMatchesRules(const QDateTime &dt) const;
+    [[nodiscard]] bool dateMatchesRules(const QDateTime &dt) const;
 
     /*!
      * Returns a list of the times on the specified date at which the
@@ -256,7 +256,7 @@ public:
      * \a timeZone time specification for \a date
      *
      */
-    Q_REQUIRED_RESULT TimeList recurTimesOn(const QDate &date, const QTimeZone &timeZone) const;
+    [[nodiscard]] TimeList recurTimesOn(const QDate &date, const QTimeZone &timeZone) const;
 
     /*!
      * Returns a list of all the times at which the recurrence will occur
@@ -273,7 +273,7 @@ public:
      *
      * Returns list of date/time values
      */
-    Q_REQUIRED_RESULT QList<QDateTime> timesInInterval(const QDateTime &start, const QDateTime &end) const;
+    [[nodiscard]] QList<QDateTime> timesInInterval(const QDateTime &start, const QDateTime &end) const;
 
     /*!
      * Returns the date and time of the next recurrence, after the specified date/time.
@@ -283,7 +283,7 @@ public:
      *
      * Returns date/time of next recurrence, or invalid date if none.
      */
-    Q_REQUIRED_RESULT QDateTime getNextDate(const QDateTime &preDateTime) const;
+    [[nodiscard]] QDateTime getNextDate(const QDateTime &preDateTime) const;
 
     /*!
      * Returns the date and time of the last previous recurrence, before the specified date/time.
@@ -294,7 +294,7 @@ public:
      *
      * Returns date/time of previous recurrence, or invalid date if none.
      */
-    Q_REQUIRED_RESULT QDateTime getPreviousDate(const QDateTime &afterDateTime) const;
+    [[nodiscard]] QDateTime getPreviousDate(const QDateTime &afterDateTime) const;
 
     void setBySeconds(const QList<int> &bySeconds);
     void setByMinutes(const QList<int> &byMinutes);
@@ -329,7 +329,7 @@ public:
 
      */
     void setRRule(const QString &rrule);
-    Q_REQUIRED_RESULT QString rrule() const;
+    [[nodiscard]] QString rrule() const;
 
     void setDirty();
     /*!

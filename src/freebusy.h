@@ -114,12 +114,12 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT IncidenceType type() const override;
+    [[nodiscard]] IncidenceType type() const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QByteArray typeStr() const override;
+    [[nodiscard]] QByteArray typeStr() const override;
 
     /*!
       Sets the start date/time for the free/busy. Note that this date/time
@@ -146,7 +146,7 @@ public:
       FIXME: calling addPeriod() does not change mDtEnd. Is that incorrect?
       \sa setDtEnd().
     */
-    Q_REQUIRED_RESULT virtual QDateTime dtEnd() const;
+    [[nodiscard]] virtual QDateTime dtEnd() const;
 
     /*!
       \reimp
@@ -156,12 +156,12 @@ public:
     /*!
       Returns the list of all periods within the free/busy.
     */
-    Q_REQUIRED_RESULT Period::List busyPeriods() const;
+    [[nodiscard]] Period::List busyPeriods() const;
 
     /*!
       Returns the list of all periods within the free/busy.
     */
-    Q_REQUIRED_RESULT FreeBusyPeriod::List fullBusyPeriods() const;
+    [[nodiscard]] FreeBusyPeriod::List fullBusyPeriods() const;
 
     /*!
       Adds a period to the freebusy list and sorts the list.
@@ -219,7 +219,7 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QDateTime dateTime(DateTimeRole role) const override;
+    [[nodiscard]] QDateTime dateTime(DateTimeRole role) const override;
 
     /*!
       \reimp
@@ -229,12 +229,12 @@ public:
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT QLatin1String mimeType() const override;
+    [[nodiscard]] QLatin1String mimeType() const override;
 
     /*!
        Returns the Akonadi specific sub MIME type of a KCalendarCore::FreeBusy.
     */
-    Q_REQUIRED_RESULT static QLatin1String freeBusyMimeType();
+    [[nodiscard]] static QLatin1String freeBusyMimeType();
 
 protected:
     /*!

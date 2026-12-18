@@ -302,42 +302,42 @@ public:
 
       Returns end time.
     */
-    Q_REQUIRED_RESULT QDateTime end(const QDateTime &start) const;
+    [[nodiscard]] QDateTime end(const QDateTime &start) const;
 
     /*!
       Returns the time units (seconds or days) used to specify the duration.
     */
-    Q_REQUIRED_RESULT Type type() const;
+    [[nodiscard]] Type type() const;
 
     /*!
       Returns whether the duration is specified in terms of days rather
       than seconds.
     */
-    Q_REQUIRED_RESULT bool isDaily() const;
+    [[nodiscard]] bool isDaily() const;
 
     /*!
       Returns the length of the duration in seconds.
     */
-    Q_REQUIRED_RESULT int asSeconds() const;
+    [[nodiscard]] int asSeconds() const;
 
     /*!
       Returns the length of the duration in days. If the duration is
       not an exact number of days, it is rounded down to return the
       number of whole days.
     */
-    Q_REQUIRED_RESULT int asDays() const;
+    [[nodiscard]] int asDays() const;
 
     /*!
       Returns the length of the duration in seconds or days.
 
       Returns if isDaily(), duration in days, else duration in seconds
     */
-    Q_REQUIRED_RESULT int value() const;
+    [[nodiscard]] int value() const;
 
     /*!
       Returns true if the duration is 0 seconds.
     */
-    Q_REQUIRED_RESULT bool isNull() const;
+    [[nodiscard]] bool isNull() const;
 
 private:
     //@cond PRIVATE

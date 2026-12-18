@@ -80,12 +80,12 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT IncidenceType type() const override;
+    [[nodiscard]] IncidenceType type() const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QByteArray typeStr() const override;
+    [[nodiscard]] QByteArray typeStr() const override;
 
     /*!
       Returns an exact copy of this todo. The returned object is owned by the caller.
@@ -116,24 +116,24 @@ public:
 
       Returns A QDateTime containing the todo due datetime.
     */
-    Q_REQUIRED_RESULT QDateTime dtDue(bool first = false) const;
+    [[nodiscard]] QDateTime dtDue(bool first = false) const;
 
     /*!
       Returns if the todo has a due datetime.
       Returns true if the todo has a due datetime; false otherwise.
     */
-    Q_REQUIRED_RESULT bool hasDueDate() const;
+    [[nodiscard]] bool hasDueDate() const;
 
     /*!
       Returns if the todo has a start datetime.
       Returns true if the todo has a start datetime; false otherwise.
     */
-    Q_REQUIRED_RESULT bool hasStartDate() const;
+    [[nodiscard]] bool hasStartDate() const;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QDateTime dtStart() const override;
+    [[nodiscard]] QDateTime dtStart() const override;
 
     /*!
       Returns the start datetime of the todo.
@@ -146,7 +146,7 @@ public:
 
       Returns A QDateTime for the start datetime of the todo.
     */
-    Q_REQUIRED_RESULT QDateTime dtStart(bool first) const;
+    [[nodiscard]] QDateTime dtStart(bool first) const;
 
     /*!
       Returns whether the todo is completed or not.
@@ -156,7 +156,7 @@ public:
       \sa isOverdue, isInProgress(), isOpenEnded(), isNotStarted(bool),
       setCompleted(), percentComplete()
     */
-    Q_REQUIRED_RESULT bool isCompleted() const;
+    [[nodiscard]] bool isCompleted() const;
 
     /*!
       Sets completion percentage and status.
@@ -176,7 +176,7 @@ public:
       Returns The percentage complete of the to-do as an integer between 0 and 100, inclusive.
       \sa setPercentComplete(), isCompleted()
     */
-    Q_REQUIRED_RESULT int percentComplete() const;
+    [[nodiscard]] int percentComplete() const;
 
     /*!
       Sets what percentage of the to-do is completed.
@@ -197,7 +197,7 @@ public:
       Returns A QDateTime for the completion datetime of the to-do.
       \sa hasCompletedDate()
     */
-    Q_REQUIRED_RESULT QDateTime completed() const;
+    [[nodiscard]] QDateTime completed() const;
 
     /*!
       Marks this Todo, or its current recurrence, as completed.
@@ -239,13 +239,13 @@ public:
 
       \sa isOverdue(), isCompleted(), isOpenEnded(), isNotStarted(bool)
     */
-    Q_REQUIRED_RESULT bool isInProgress(bool first) const;
+    [[nodiscard]] bool isInProgress(bool first) const;
 
     /*!
       Returns true, if the to-do is open-ended (no due date); false otherwise.
       \sa isOverdue(), isCompleted(), isInProgress(), isNotStarted(bool)
     */
-    Q_REQUIRED_RESULT bool isOpenEnded() const;
+    [[nodiscard]] bool isOpenEnded() const;
 
     /*!
       Returns true, if the to-do has yet to be started (no start date and 0%
@@ -259,7 +259,7 @@ public:
 
       \sa isOverdue(), isCompleted(), isInProgress(), isOpenEnded()
     */
-    Q_REQUIRED_RESULT bool isNotStarted(bool first) const;
+    [[nodiscard]] bool isNotStarted(bool first) const;
 
     /*!
       \reimp
@@ -288,7 +288,7 @@ public:
       Do not rely on the returned value to determine whether the Todo is
       completed; use \c isCompleted() instead.
     */
-    Q_REQUIRED_RESULT QDateTime dtRecurrence() const;
+    [[nodiscard]] QDateTime dtRecurrence() const;
 
     /*!
       Returns true if the \a date specified is one on which the to-do will
@@ -311,7 +311,7 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QDateTime dateTime(DateTimeRole role) const override;
+    [[nodiscard]] QDateTime dateTime(DateTimeRole role) const override;
 
     /*!
       \reimp
@@ -321,12 +321,12 @@ public:
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT QLatin1String mimeType() const override;
+    [[nodiscard]] QLatin1String mimeType() const override;
 
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT QLatin1String iconName(const QDateTime &recurrenceId = {}) const override;
+    [[nodiscard]] QLatin1String iconName(const QDateTime &recurrenceId = {}) const override;
 
     /*!
        \reimp
@@ -336,7 +336,7 @@ public:
     /*!
        Returns the Akonadi specific sub MIME type of a KCalendarCore::Todo.
     */
-    Q_REQUIRED_RESULT static QLatin1String todoMimeType();
+    [[nodiscard]] static QLatin1String todoMimeType();
 
 protected:
     /*!

@@ -63,12 +63,12 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT IncidenceType type() const override;
+    [[nodiscard]] IncidenceType type() const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QByteArray typeStr() const override;
+    [[nodiscard]] QByteArray typeStr() const override;
 
     /*!
       Returns an exact copy of this journal. The returned object is owned
@@ -79,7 +79,7 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QDateTime dateTime(DateTimeRole role) const override;
+    [[nodiscard]] QDateTime dateTime(DateTimeRole role) const override;
 
     /*!
       \reimp
@@ -89,22 +89,22 @@ public:
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT QLatin1String mimeType() const override;
+    [[nodiscard]] QLatin1String mimeType() const override;
 
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT QLatin1String iconName(const QDateTime &recurrenceId = {}) const override;
+    [[nodiscard]] QLatin1String iconName(const QDateTime &recurrenceId = {}) const override;
 
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT bool supportsGroupwareCommunication() const override;
+    [[nodiscard]] bool supportsGroupwareCommunication() const override;
 
     /*!
        Returns the Akonadi specific sub MIME type of a KCalendarCore::Journal.
     */
-    Q_REQUIRED_RESULT static QLatin1String journalMimeType();
+    [[nodiscard]] static QLatin1String journalMimeType();
 
 protected:
     /*!

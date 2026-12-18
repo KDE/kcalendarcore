@@ -98,7 +98,7 @@ public:
       Returns the filter name.
       \sa setName().
     */
-    Q_REQUIRED_RESULT QString name() const;
+    [[nodiscard]] QString name() const;
 
     /*!
       Sets the criteria which must be fulfilled for an Incidence to pass
@@ -114,7 +114,7 @@ public:
       Returns the inclusive filter criteria.
       \sa setCriteria().
     */
-    Q_REQUIRED_RESULT int criteria() const;
+    [[nodiscard]] int criteria() const;
 
     /*!
       Applies the filter to a list of Events. All events not matching the
@@ -150,7 +150,7 @@ public:
 
       Returns true if the Incidence passes the criteria; false otherwise.
     */
-    Q_REQUIRED_RESULT bool filterIncidence(const Incidence::Ptr &incidence) const;
+    [[nodiscard]] bool filterIncidence(const Incidence::Ptr &incidence) const;
 
     /*!
       Enables or disables the filter.
@@ -165,7 +165,7 @@ public:
       Returns whether the filter is enabled or not.
       \sa setEnabled().
     */
-    Q_REQUIRED_RESULT bool isEnabled() const;
+    [[nodiscard]] bool isEnabled() const;
 
     /*!
       Sets the list of categories to be considered when filtering incidences
@@ -181,7 +181,7 @@ public:
       Returns the category list for this filter.
       \sa setCategoryList().
     */
-    Q_REQUIRED_RESULT QStringList categoryList() const;
+    [[nodiscard]] QStringList categoryList() const;
 
     /*!
       Sets the list of email addresses to be considered when filtering
@@ -197,7 +197,7 @@ public:
       Returns the email list for this filter.
       \sa setEmailList().
     */
-    Q_REQUIRED_RESULT QStringList emailList() const;
+    [[nodiscard]] QStringList emailList() const;
 
     /*!
       Sets the number of days for the HideCompletedTodos criteria.
@@ -216,7 +216,7 @@ public:
       Returns the completed time span for this filter.
       \sa setCompletedTimeSpan()
      */
-    Q_REQUIRED_RESULT int completedTimeSpan() const;
+    [[nodiscard]] int completedTimeSpan() const;
 
     /*!
       Compares this with \a filter for equality.

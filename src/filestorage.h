@@ -73,7 +73,7 @@ public:
       Returns a QString with the name of the calendar file for this storage.
       \sa setFileName().
     */
-    Q_REQUIRED_RESULT QString fileName() const;
+    [[nodiscard]] QString fileName() const;
 
     /*!
       Sets the CalFormat object to use for this storage.
@@ -95,22 +95,22 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT bool open() override;
+    [[nodiscard]] bool open() override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT bool load() override;
+    [[nodiscard]] bool load() override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT bool save() override;
+    [[nodiscard]] bool save() override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT bool close() override;
+    [[nodiscard]] bool close() override;
 
 private:
     //@cond PRIVATE

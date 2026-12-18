@@ -100,7 +100,7 @@ public:
 
       Returns true if successful; false otherwise.
     */
-    Q_REQUIRED_RESULT bool fromString(RecurrenceRule *rule, const QString &string); // TODO KF7: make this static
+    [[nodiscard]] bool fromString(RecurrenceRule *rule, const QString &string); // TODO KF7: make this static
 
     /*!
       Parses a string representation of a duration.
@@ -109,17 +109,17 @@ public:
 
       \since 5.95
     */
-    Q_REQUIRED_RESULT Duration durationFromString(const QString &duration) const; // TODO KF7: make this static
+    [[nodiscard]] Duration durationFromString(const QString &duration) const; // TODO KF7: make this static
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT bool fromRawString(const Calendar::Ptr &calendar, const QByteArray &string) override;
+    [[nodiscard]] bool fromRawString(const Calendar::Ptr &calendar, const QByteArray &string) override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QString toString(const Calendar::Ptr &calendar) override;
+    [[nodiscard]] QString toString(const Calendar::Ptr &calendar) override;
 
     /*!
       Converts an Incidence to a QString.
@@ -129,7 +129,7 @@ public:
 
       Returns the QString will be Null if the conversion was unsuccessful.
     */
-    Q_REQUIRED_RESULT QString toString(const Incidence::Ptr &incidence);
+    [[nodiscard]] QString toString(const Incidence::Ptr &incidence);
 
     /*!
       Converts an Incidence to a QByteArray.
@@ -140,7 +140,7 @@ public:
       Returns the QString will be Null if the conversion was unsuccessful.
       \since 4.7
     */
-    Q_REQUIRED_RESULT QByteArray toRawString(const Incidence::Ptr &incidence);
+    [[nodiscard]] QByteArray toRawString(const Incidence::Ptr &incidence);
 
     /*!
       Converts a RecurrenceRule to a QString.
@@ -150,7 +150,7 @@ public:
 
       Returns the QString will be Null if the conversion was unsuccessful.
     */
-    Q_REQUIRED_RESULT QString toString(RecurrenceRule *rule);
+    [[nodiscard]] QString toString(RecurrenceRule *rule);
 
     /*!
       Converts a Duration to an iCal string.
@@ -160,7 +160,7 @@ public:
       Returns iCal formatted duration
       \since 5.95
     */
-    Q_REQUIRED_RESULT QString toString(const Duration &duration) const;
+    [[nodiscard]] QString toString(const Duration &duration) const;
 
     /*!
       Converts an Incidence to iCalendar formatted text.
@@ -170,7 +170,7 @@ public:
 
       Returns the QString will be Null if the conversion was unsuccessful.
     */
-    Q_REQUIRED_RESULT QString toICalString(const Incidence::Ptr &incidence);
+    [[nodiscard]] QString toICalString(const Incidence::Ptr &incidence);
 
     /*!
       Creates a scheduling message string for an Incidence.
@@ -181,7 +181,7 @@ public:
 
       Returns a QString containing the message if successful; 0 otherwise.
     */
-    Q_REQUIRED_RESULT QString createScheduleMessage(const IncidenceBase::Ptr &incidence, iTIPMethod method); // TODO KF7 return a QByteArray instead
+    [[nodiscard]] QString createScheduleMessage(const IncidenceBase::Ptr &incidence, iTIPMethod method); // TODO KF7 return a QByteArray instead
 
 #if KCALENDARCORE_ENABLE_DEPRECATED_SINCE(6, 30)
     /*!
@@ -238,13 +238,13 @@ public:
       Returns the iCalendar time zone.
       \sa setTimeZone().
     */
-    Q_REQUIRED_RESULT QTimeZone timeZone() const;
+    [[nodiscard]] QTimeZone timeZone() const;
 
     /*!
       Returns the timezone id string used by the iCalendar; an empty string
       if the iCalendar does not have a timezone.
     */
-    Q_REQUIRED_RESULT QByteArray timeZoneId() const;
+    [[nodiscard]] QByteArray timeZoneId() const;
 
 private:
     //@cond PRIVATE

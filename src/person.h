@@ -131,14 +131,14 @@ public:
     /*!
       Returns true if the person name and email address are empty.
     */
-    Q_REQUIRED_RESULT bool isEmpty() const;
+    [[nodiscard]] bool isEmpty() const;
 
     /*!
       Returns the full name of this person.
       Returns A QString containing the person's full name in the form
         "FirstName LastName \<mail@domain\>".
     */
-    Q_REQUIRED_RESULT QString fullName() const;
+    [[nodiscard]] QString fullName() const;
 
     /*!
       Sets the name of the person to \a name.
@@ -154,7 +154,7 @@ public:
 
       \sa setName()
     */
-    Q_REQUIRED_RESULT QString name() const;
+    [[nodiscard]] QString name() const;
 
     /*!
       Sets the email address for this person to \a email.
@@ -170,7 +170,7 @@ public:
       Returns A QString containing the person's email address.
       \sa setEmail()
     */
-    Q_REQUIRED_RESULT QString email() const;
+    [[nodiscard]] QString email() const;
 
     /*!
       Returns true if person's email address is valid.
@@ -186,7 +186,7 @@ public:
       \a email is the email address to validate
 
     */
-    Q_REQUIRED_RESULT static bool isValidEmail(const QString &email);
+    [[nodiscard]] static bool isValidEmail(const QString &email);
 
     /*!
       Compares this with \a person for equality.

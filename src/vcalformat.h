@@ -83,12 +83,12 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QString toString(const Calendar::Ptr &calendar) override;
+    [[nodiscard]] QString toString(const Calendar::Ptr &calendar) override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT bool fromRawString(const Calendar::Ptr &calendar, const QByteArray &string) override;
+    [[nodiscard]] bool fromRawString(const Calendar::Ptr &calendar, const QByteArray &string) override;
 
 protected:
     /*!

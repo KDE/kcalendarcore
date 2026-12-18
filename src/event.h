@@ -122,12 +122,12 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT IncidenceType type() const override;
+    [[nodiscard]] IncidenceType type() const override;
 
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QByteArray typeStr() const override;
+    [[nodiscard]] QByteArray typeStr() const override;
 
     /*!
       Returns an exact copy of this Event. The caller owns the returned object.
@@ -169,12 +169,12 @@ public:
       dtEnd().date, since the end date/time is non-inclusive. So timed events
       ending at 0:00 have their end date on the day before.
     */
-    Q_REQUIRED_RESULT QDate dateEnd() const;
+    [[nodiscard]] QDate dateEnd() const;
 
     /*!
       Returns whether the event has an end date/time.
     */
-    Q_REQUIRED_RESULT bool hasEndDate() const;
+    [[nodiscard]] bool hasEndDate() const;
 
     /*!
       Returns true if the event spans multiple days, otherwise return false.
@@ -186,7 +186,7 @@ public:
       \a zone If set, looks if the event is multiday for the given zone.
       If not set, looks if event this multiday for its zone.
     */
-    Q_REQUIRED_RESULT bool isMultiDay(const QTimeZone &zone = {}) const;
+    [[nodiscard]] bool isMultiDay(const QTimeZone &zone = {}) const;
 
     /*!
       \reimp
@@ -204,7 +204,7 @@ public:
     /*!
       Returns the event's time transparency level.
     */
-    Q_REQUIRED_RESULT Transparency transparency() const;
+    [[nodiscard]] Transparency transparency() const;
 
     /*!
       Sets the duration of this event.
@@ -222,7 +222,7 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QDateTime dateTime(DateTimeRole role) const override;
+    [[nodiscard]] QDateTime dateTime(DateTimeRole role) const override;
 
     /*!
       \reimp
@@ -232,22 +232,22 @@ public:
     /*!
       \reimp
     */
-    Q_REQUIRED_RESULT QLatin1String mimeType() const override;
+    [[nodiscard]] QLatin1String mimeType() const override;
 
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT QLatin1String iconName(const QDateTime &recurrenceId = {}) const override;
+    [[nodiscard]] QLatin1String iconName(const QDateTime &recurrenceId = {}) const override;
 
     /*!
        \reimp
     */
-    Q_REQUIRED_RESULT bool supportsGroupwareCommunication() const override;
+    [[nodiscard]] bool supportsGroupwareCommunication() const override;
 
     /*!
        Returns the Akonadi specific sub MIME type of a KCalendarCore::Event.
     */
-    Q_REQUIRED_RESULT static QLatin1String eventMimeType();
+    [[nodiscard]] static QLatin1String eventMimeType();
 
 protected:
     /*!

@@ -138,17 +138,17 @@ public:
       Returns true if the Period is not empty.
       \since 5.87
     */
-    Q_REQUIRED_RESULT bool isValid() const;
+    [[nodiscard]] bool isValid() const;
 
     /*!
       Returns when this period starts.
     */
-    Q_REQUIRED_RESULT QDateTime start() const;
+    [[nodiscard]] QDateTime start() const;
 
     /*!
       Returns when this period ends.
     */
-    Q_REQUIRED_RESULT QDateTime end() const;
+    [[nodiscard]] QDateTime end() const;
 
     /*!
       Returns the duration of the period.
@@ -162,7 +162,7 @@ public:
       If the period is defined in terms of a duration, that duration is
       returned unchanged.
     */
-    Q_REQUIRED_RESULT Duration duration() const;
+    [[nodiscard]] Duration duration() const;
 
     /*!
       Returns the duration of the period.
@@ -176,13 +176,13 @@ public:
       \a type the unit of time to use (seconds or days)
 
     */
-    Q_REQUIRED_RESULT Duration duration(Duration::Type type) const;
+    [[nodiscard]] Duration duration(Duration::Type type) const;
 
     /*!
       Returns true if this period has a set duration, false
       if it just has a start and an end.
     */
-    Q_REQUIRED_RESULT bool hasDuration() const;
+    [[nodiscard]] bool hasDuration() const;
 
     /*!
       Shift the times of the period so that they appear at the same clock

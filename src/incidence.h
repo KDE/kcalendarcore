@@ -339,7 +339,7 @@ public:
       Due to the recurrence-id, the uid is not unique for a KCalendarCore::Incidence.
       \since 4.11
     */
-    Q_REQUIRED_RESULT QString instanceIdentifier() const;
+    [[nodiscard]] QString instanceIdentifier() const;
 
     /*!
       Set readonly state of incidence.
@@ -372,7 +372,7 @@ public:
 
       \sa setLocalOnly()
     */
-    Q_REQUIRED_RESULT bool localOnly() const;
+    [[nodiscard]] bool localOnly() const;
 
     /*!
       \reimp
@@ -399,7 +399,7 @@ public:
       Returns the incidence creation date/time.
       \sa setCreated().
     */
-    Q_REQUIRED_RESULT QDateTime created() const;
+    [[nodiscard]] QDateTime created() const;
 
     /*!
       Sets the number of revisions this incidence has seen.
@@ -414,7 +414,7 @@ public:
       Returns the number of revisions this incidence has seen.
       \sa setRevision().
     */
-    Q_REQUIRED_RESULT int revision() const;
+    [[nodiscard]] int revision() const;
 
     /*!
       Sets the incidence starting date/time.
@@ -456,20 +456,20 @@ public:
       \sa setDescription().
       \sa richDescription().
     */
-    Q_REQUIRED_RESULT QString description() const;
+    [[nodiscard]] QString description() const;
 
     /*!
       Returns the incidence description in rich text format.
       \sa setDescription().
       \sa description().
     */
-    Q_REQUIRED_RESULT QString richDescription() const;
+    [[nodiscard]] QString richDescription() const;
 
     /*!
       Returns true if incidence description contains RichText; false otherwise.
       \sa setDescription(), description().
     */
-    Q_REQUIRED_RESULT bool descriptionIsRich() const;
+    [[nodiscard]] bool descriptionIsRich() const;
 
     /*!
       Sets the incidence summary.
@@ -496,20 +496,20 @@ public:
       \sa setSummary().
       \sa richSummary().
     */
-    Q_REQUIRED_RESULT QString summary() const;
+    [[nodiscard]] QString summary() const;
 
     /*!
       Returns the incidence summary in rich text format.
       \sa setSummary().
       \sa summary().
     */
-    Q_REQUIRED_RESULT QString richSummary() const;
+    [[nodiscard]] QString richSummary() const;
 
     /*!
       Returns true if incidence summary contains RichText; false otherwise.
       \sa setSummary(), summary().
     */
-    Q_REQUIRED_RESULT bool summaryIsRich() const;
+    [[nodiscard]] bool summaryIsRich() const;
 
     /*!
       Sets the incidence location. Do _not_ use with journals.
@@ -537,20 +537,20 @@ public:
       \sa setLocation().
       \sa richLocation().
     */
-    Q_REQUIRED_RESULT QString location() const;
+    [[nodiscard]] QString location() const;
 
     /*!
       Returns the incidence location in rich text format.
       \sa setLocation().
       \sa location().
     */
-    Q_REQUIRED_RESULT QString richLocation() const;
+    [[nodiscard]] QString richLocation() const;
 
     /*!
       Returns true if incidence location contains RichText; false otherwise.
       \sa setLocation(), location().
     */
-    Q_REQUIRED_RESULT bool locationIsRich() const;
+    [[nodiscard]] bool locationIsRich() const;
 
     /*!
       Sets the incidence category list.
@@ -575,13 +575,13 @@ public:
       Returns the incidence categories as a list of strings.
       \sa setCategories( const QStringList &), setCategories( const QString &).
     */
-    Q_REQUIRED_RESULT QStringList categories() const;
+    [[nodiscard]] QStringList categories() const;
 
     /*!
       Returns the incidence categories as a comma separated string.
       \sa categories().
     */
-    Q_REQUIRED_RESULT QString categoriesStr() const;
+    [[nodiscard]] QString categoriesStr() const;
 
     /*!
       Relates another incidence to this one, by UID. This function should only
@@ -608,7 +608,7 @@ public:
 
       \sa setRelatedTo().
     */
-    Q_REQUIRED_RESULT QString relatedTo(RelType relType = RelTypeParent) const;
+    [[nodiscard]] QString relatedTo(RelType relType = RelTypeParent) const;
 
     /*!
       Sets the related incidence \a uids for \a relType, replacing existing
@@ -624,7 +624,7 @@ public:
       \sa setRelatedToUids(), relatedTo()
       \since 6.34
     */
-    Q_REQUIRED_RESULT QStringList relatedToUids(RelType relType) const;
+    [[nodiscard]] QStringList relatedToUids(RelType relType) const;
 
     /*!
       Set the incidence color, as added in RFC7986.
@@ -641,7 +641,7 @@ public:
 
       \since: 5.76
      */
-    Q_REQUIRED_RESULT QString color() const;
+    [[nodiscard]] QString color() const;
 
     // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     // %%%%%  Convenience wrappers for property handling
@@ -651,7 +651,7 @@ public:
        available.
        \sa setAltDescription(), altDescription()
     */
-    Q_REQUIRED_RESULT bool hasAltDescription() const;
+    [[nodiscard]] bool hasAltDescription() const;
 
     /*!
       Sets the incidence's alternative (=text/html) description. If
@@ -667,7 +667,7 @@ public:
       Returns the incidence alternative (=text/html) description.
       \sa setAltDescription().
     */
-    Q_REQUIRED_RESULT QString altDescription() const;
+    [[nodiscard]] QString altDescription() const;
 
     // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     // %%%%%  Recurrence-related methods
@@ -687,13 +687,13 @@ public:
     /*!
        Returns whether the event recurs at all.
     */
-    Q_REQUIRED_RESULT bool recurs() const;
+    [[nodiscard]] bool recurs() const;
 
     /*!
        Returns the event's recurrence status.  See
        Recurrence::anonymous for possible values.
     */
-    Q_REQUIRED_RESULT ushort recurrenceType() const;
+    [[nodiscard]] ushort recurrenceType() const;
 
     /*!
       Returns true if the date specified is one on which the event will recur.
@@ -713,7 +713,7 @@ public:
       \a dt is the date/time to check.
 
     */
-    Q_REQUIRED_RESULT bool recursAt(const QDateTime &dt) const;
+    [[nodiscard]] bool recursAt(const QDateTime &dt) const;
 
     /*!
       Calculates the start date/time for all recurrences that happen at some
@@ -740,7 +740,7 @@ public:
       given date/time; an empty list if the incidence does not happen at the
       given time at all.
     */
-    Q_REQUIRED_RESULT virtual QList<QDateTime> startDateTimesForDateTime(const QDateTime &datetime) const;
+    [[nodiscard]] virtual QList<QDateTime> startDateTimesForDateTime(const QDateTime &datetime) const;
 
     /*!
       Returns the end date/time of the incidence occurrence if it starts at
@@ -752,7 +752,7 @@ public:
       date/time if the end date/time is invalid; or the end date/time if
       the start date/time is invalid.
     */
-    Q_REQUIRED_RESULT virtual QDateTime endDateForStart(const QDateTime &startDt) const;
+    [[nodiscard]] virtual QDateTime endDateForStart(const QDateTime &startDt) const;
 
     // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     // %%%%%  Attachment-related methods
@@ -779,7 +779,7 @@ public:
       Returns a list of all incidence attachments.
       \sa attachments( const QString &).
     */
-    Q_REQUIRED_RESULT Attachment::List attachments() const;
+    [[nodiscard]] Attachment::List attachments() const;
 
     /*!
       Returns a list of all incidence attachments with the specified MIME type.
@@ -788,7 +788,7 @@ public:
 
       \sa attachments().
     */
-    Q_REQUIRED_RESULT Attachment::List attachments(const QString &mime) const;
+    [[nodiscard]] Attachment::List attachments(const QString &mime) const;
 
     /*!
       Removes all attachments and frees the memory used by them.
@@ -813,7 +813,7 @@ public:
       Returns the incidence Secrecy.
       \sa setSecrecy()
     */
-    Q_REQUIRED_RESULT Secrecy secrecy() const;
+    [[nodiscard]] Secrecy secrecy() const;
 
     /*!
       Sets the incidence status to a standard Status value.
@@ -841,13 +841,13 @@ public:
        Returns the non-standard status value.
        \sa setCustomStatus().
     */
-    Q_REQUIRED_RESULT QString customStatus() const;
+    [[nodiscard]] QString customStatus() const;
 
     /*!
       Returns the incidence Status.
       \sa setStatus(), setCustomStatus()
     */
-    Q_REQUIRED_RESULT Status status() const;
+    [[nodiscard]] Status status() const;
 
     /*!
       Returns a human readable and translated representation of the incidence status.
@@ -877,7 +877,7 @@ public:
       Returns the incidence resources as a list of strings.
       \sa setResources().
     */
-    Q_REQUIRED_RESULT QStringList resources() const;
+    [[nodiscard]] QStringList resources() const;
 
     /*!
       Sets the incidences priority. The priority must be an integer value
@@ -894,13 +894,13 @@ public:
       Returns the incidence priority.
       \sa setPriority().
     */
-    Q_REQUIRED_RESULT int priority() const;
+    [[nodiscard]] int priority() const;
 
     /*!
       Returns true if the incidence has geo data, otherwise return false.
       \sa setGeoLatitude(float), setGeoLongitude(float).
     */
-    Q_REQUIRED_RESULT bool hasGeo() const;
+    [[nodiscard]] bool hasGeo() const;
 
     /*!
       Set the incidence's geoLatitude.
@@ -917,7 +917,7 @@ public:
       Returns incidences geolatitude value
       \sa setGeoLatitude().
     */
-    Q_REQUIRED_RESULT float geoLatitude() const;
+    [[nodiscard]] float geoLatitude() const;
 
     /*!
       Set the incidence's geoLongitude.
@@ -934,13 +934,13 @@ public:
       Returns incidences geolongitude value
       \sa setGeoLongitude().
     */
-    Q_REQUIRED_RESULT float geoLongitude() const;
+    [[nodiscard]] float geoLongitude() const;
 
     /*!
       Returns true if the incidence has recurrenceId, otherwise return false.
       \sa setRecurrenceId()
     */
-    Q_REQUIRED_RESULT bool hasRecurrenceId() const;
+    [[nodiscard]] bool hasRecurrenceId() const;
 
     /*!
       Set the incidences recurrenceId.
@@ -958,7 +958,7 @@ public:
       Returns incidences recurrenceId value
       \sa setRecurrenceId().
     */
-    Q_REQUIRED_RESULT QDateTime recurrenceId() const override;
+    [[nodiscard]] QDateTime recurrenceId() const override;
 
     /*!
       Set to true if the exception also applies to all future occurrences.
@@ -977,7 +977,7 @@ public:
       \sa setThisAndFuture()
       \since 4.11
     */
-    Q_REQUIRED_RESULT bool thisAndFuture() const;
+    [[nodiscard]] bool thisAndFuture() const;
 
     // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     // %%%%%  Alarm-related methods
@@ -986,7 +986,7 @@ public:
     /*!
       Returns a list of all incidence alarms.
     */
-    Q_REQUIRED_RESULT Alarm::List alarms() const;
+    [[nodiscard]] Alarm::List alarms() const;
 
     /*!
       Create a new incidence alarm.
@@ -1020,7 +1020,7 @@ public:
     /*!
       Returns true if any of the incidence alarms are enabled; false otherwise.
     */
-    Q_REQUIRED_RESULT bool hasEnabledAlarms() const;
+    [[nodiscard]] bool hasEnabledAlarms() const;
 
     // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     // %%%%% Conferences-related method
@@ -1030,7 +1030,7 @@ public:
      * Returns list of all incidence conferencing methods.
      * \since 5.77
      */
-    Q_REQUIRED_RESULT Conference::List conferences() const;
+    [[nodiscard]] Conference::List conferences() const;
 
     /*!
      * Replaces all conferences in the incidence with given \a conferences
@@ -1093,7 +1093,7 @@ public:
       If a scheduling ID is not set, then return the incidence UID.
       \sa setSchedulingID().
     */
-    Q_REQUIRED_RESULT QString schedulingID() const;
+    [[nodiscard]] QString schedulingID() const;
 
     /*!
       Observer interface for the recurrence class. If the recurrence is
@@ -1129,7 +1129,7 @@ public:
 
       \since 4.12
      */
-    Q_REQUIRED_RESULT static QStringList mimeTypes();
+    [[nodiscard]] static QStringList mimeTypes();
 
     /*!
       Returns a human readable and translated string for \a secrecy.

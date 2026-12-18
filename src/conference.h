@@ -149,12 +149,12 @@ public:
     /*!
      * Returns \c true if this is a default-constructed Conference instance.
      */
-    Q_REQUIRED_RESULT bool isNull() const;
+    [[nodiscard]] bool isNull() const;
 
     /*!
      * Returns the URI to join the conference, with access code included.
      */
-    Q_REQUIRED_RESULT QUrl uri() const;
+    [[nodiscard]] QUrl uri() const;
 
     /*!
      * Sets the URI to \a uri.
@@ -164,7 +164,7 @@ public:
     /*!
      * Returns label with additional details regarding further use of the URI.
      */
-    Q_REQUIRED_RESULT QString label() const;
+    [[nodiscard]] QString label() const;
 
     /*!
      * Sets the URI label to \a label.
@@ -176,7 +176,7 @@ public:
      *
      * This can be e.g. CHAT, AUDIO, VIDEO, PHONE, etc.
      */
-    Q_REQUIRED_RESULT QStringList features() const;
+    [[nodiscard]] QStringList features() const;
 
     /*!
      * Adds \a feature to the list of features.
@@ -202,7 +202,7 @@ public:
     /*!
      * Returns the language of the text present in other properties of this object.
      */
-    Q_REQUIRED_RESULT QString language() const;
+    [[nodiscard]] QString language() const;
 
     /*!
      * Sets the language to \a language.
@@ -230,7 +230,7 @@ public:
     /*!
       Returns a reference to the CustomProperties object
     */
-    Q_REQUIRED_RESULT CustomProperties &customProperties();
+    [[nodiscard]] CustomProperties &customProperties();
 
     /*!
       Returns a const reference to the CustomProperties object

@@ -302,7 +302,7 @@ public:
     /*!
       Returns the name of the attendee.
     */
-    Q_REQUIRED_RESULT QString name() const;
+    [[nodiscard]] QString name() const;
 
     /*!
       Sets the name of the attendee to \a name.
@@ -314,12 +314,12 @@ public:
       Returns A QString containing the person's full name in the form
         "FirstName LastName \<mail@domain\>".
     */
-    Q_REQUIRED_RESULT QString fullName() const;
+    [[nodiscard]] QString fullName() const;
 
     /*!
       Returns the email address for this attendee.
     */
-    Q_REQUIRED_RESULT QString email() const;
+    [[nodiscard]] QString email() const;
 
     /*!
       Sets the email address for this attendee to \a email.
@@ -340,7 +340,7 @@ public:
 
       \sa setRole()
     */
-    Q_REQUIRED_RESULT Role role() const;
+    [[nodiscard]] Role role() const;
 
     /*!
       Sets the UID of the attendee to \a uid.
@@ -356,7 +356,7 @@ public:
 
       \sa setUid()
     */
-    Q_REQUIRED_RESULT QString uid() const;
+    [[nodiscard]] QString uid() const;
 
     /*!
       Sets the PartStat of the attendee to \a status.
@@ -372,7 +372,7 @@ public:
 
       \sa setStatus()
     */
-    Q_REQUIRED_RESULT PartStat status() const;
+    [[nodiscard]] PartStat status() const;
 
     /*!
       Sets the CuType of the attendee to \a cuType.
@@ -403,7 +403,7 @@ public:
 
       \since 4.14
     */
-    Q_REQUIRED_RESULT CuType cuType() const;
+    [[nodiscard]] CuType cuType() const;
 
     /*!
       Returns the CuType of the attendee.
@@ -412,7 +412,7 @@ public:
 
       \since 4.14
     */
-    Q_REQUIRED_RESULT QString cuTypeStr() const;
+    [[nodiscard]] QString cuTypeStr() const;
 
     /*!
       Sets the RSVP flag of the attendee to \a rsvp.
@@ -429,7 +429,7 @@ public:
 
       \sa setRSVP()
     */
-    Q_REQUIRED_RESULT bool RSVP() const;
+    [[nodiscard]] bool RSVP() const;
 
     /*!
       Compares this with \a attendee for equality.
@@ -463,7 +463,7 @@ public:
       Returns the delegate.
       \sa setDelegate().
     */
-    Q_REQUIRED_RESULT QString delegate() const;
+    [[nodiscard]] QString delegate() const;
 
     /*!
       Sets the delegator.
@@ -479,7 +479,7 @@ public:
       Returns the delegator.
       \sa setDelegator().
     */
-    Q_REQUIRED_RESULT QString delegator() const;
+    [[nodiscard]] QString delegator() const;
 
     /*!
       Adds a custom property. If the property already exists it will be overwritten.
@@ -494,7 +494,7 @@ public:
     /*!
       Returns a reference to the CustomProperties object
     */
-    Q_REQUIRED_RESULT CustomProperties &customProperties();
+    [[nodiscard]] CustomProperties &customProperties();
 
     /*!
       Returns a const reference to the CustomProperties object

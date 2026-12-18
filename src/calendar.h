@@ -340,7 +340,7 @@ public:
 
       \sa setProductId()
     */
-    Q_REQUIRED_RESULT QString productId() const;
+    [[nodiscard]] QString productId() const;
 
     /*!
       Sets the owner of the calendar to \a owner.
@@ -358,7 +358,7 @@ public:
 
       \sa setOwner()
     */
-    Q_REQUIRED_RESULT Person owner() const;
+    [[nodiscard]] Person owner() const;
 
     /*!
       Sets the default time specification zone used for creating
@@ -375,7 +375,7 @@ public:
 
        Returns time specification
     */
-    Q_REQUIRED_RESULT QTimeZone timeZone() const;
+    [[nodiscard]] QTimeZone timeZone() const;
 
     /*!
       Sets the time zone ID used for creating or modifying incidences in the
@@ -399,7 +399,7 @@ public:
       Returns the string containing the time zone ID, or empty string if the
               creation/modification time specification is not a time zone.
     */
-    Q_REQUIRED_RESULT QByteArray timeZoneId() const;
+    [[nodiscard]] QByteArray timeZoneId() const;
 
     /*!
       Shifts the times of all incidences so that they appear at the same clock
@@ -436,7 +436,7 @@ public:
 
       \sa setModified()
     */
-    Q_REQUIRED_RESULT bool isModified() const;
+    [[nodiscard]] bool isModified() const;
 
     /*!
      * Returns a unique identifier for this calendar.
@@ -520,7 +520,7 @@ public:
 
       Returns a QStringList containing all the categories.
     */
-    Q_REQUIRED_RESULT QStringList categories() const;
+    [[nodiscard]] QStringList categories() const;
 
     // Incidence Specific Methods //
 
@@ -542,7 +542,7 @@ public:
     /*!
        Returns true if batch adding is in progress
     */
-    Q_REQUIRED_RESULT bool batchAdding() const;
+    [[nodiscard]] bool batchAdding() const;
 
     /*!
       Inserts an Incidence into the calendar.
@@ -750,7 +750,7 @@ public:
 
       Returns the list of filtered Events occurring on the specified timestamp.
     */
-    Q_REQUIRED_RESULT Event::List events(const QDateTime &dt) const;
+    [[nodiscard]] Event::List events(const QDateTime &dt) const;
 
     /*!
       Returns a filtered list of all Events occurring within a date range.
@@ -768,7 +768,7 @@ public:
       Returns the list of filtered Events occurring within the specified
       date range.
     */
-    Q_REQUIRED_RESULT Event::List events(const QDate &start, const QDate &end, const QTimeZone &timeZone = {}, bool inclusive = false) const;
+    [[nodiscard]] Event::List events(const QDate &start, const QDate &end, const QTimeZone &timeZone = {}, bool inclusive = false) const;
 
     /*!
       Returns a sorted, filtered list of all Events which occur on the given
@@ -786,10 +786,10 @@ public:
 
       Returns the list of sorted, filtered Events occurring on \a date.
     */
-    Q_REQUIRED_RESULT Event::List events(const QDate &date,
-                                         const QTimeZone &timeZone = {},
-                                         EventSortField sortField = EventSortUnsorted,
-                                         SortDirection sortDirection = SortDirectionAscending) const;
+    [[nodiscard]] Event::List events(const QDate &date,
+                                     const QTimeZone &timeZone = {},
+                                     EventSortField sortField = EventSortUnsorted,
+                                     SortDirection sortDirection = SortDirectionAscending) const;
 
     /*!
       Returns a sorted, unfiltered list of all Events for this Calendar.
@@ -1178,7 +1178,7 @@ public:
 
       \since 5.77
     */
-    Q_REQUIRED_RESULT Alarm::List alarmsTo(const QDateTime &to) const;
+    [[nodiscard]] Alarm::List alarmsTo(const QDateTime &to) const;
 
     // Observer Specific Methods //
 
