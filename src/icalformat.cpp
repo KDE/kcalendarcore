@@ -354,6 +354,7 @@ QByteArray ICalFormat::toRawString(const Incidence::Ptr &incidence)
     return text;
 }
 
+/* cppcheck-suppress constParameterPointer */ /* TODO: kf7 */
 QString ICalFormat::toString(RecurrenceRule *recurrence)
 {
     Q_D(ICalFormat);

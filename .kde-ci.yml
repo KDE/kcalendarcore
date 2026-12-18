@@ -9,9 +9,10 @@ Options:
   cppcheck-arguments:
     - --enable=warning,performance,portability,style
     - --suppress-xml=cppcheck-suppressions.xml
-    - -DICAL_CHECK_VERSION(X,Y,Z)=
-    - -DKCALENDARCORE_ENABLE_DEPRECATED_SINCE(X,Y)=
-    - -DKCALENDARCORE_BUILD_DEPRECATED_SINCE(X,Y)=
+    - -DICAL_CHECK_VERSION(X,Y,Z)=1
+    - -DKCALENDARCORE_ENABLE_DEPRECATED_SINCE(X,Y)=1
+    - -DKCALENDARCORE_BUILD_DEPRECATED_SINCE(X,Y)=1
+    - -DKCALENDARCORE_DEPRECATED_VERSION(X,Y,Z)=
   cppcheck-ignore-files:
     - src/android
   enable-lsan: True

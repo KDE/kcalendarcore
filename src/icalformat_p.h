@@ -120,9 +120,9 @@ public:
     icalproperty *writeAttachment(const Attachment &attach);
     icalproperty *writeRecurrenceRule(Recurrence *);
 #if ICAL_CHECK_VERSION(3, 99, 99)
-    icalrecurrencetype *writeRecurrenceRule(RecurrenceRule *recur);
+    icalrecurrencetype *writeRecurrenceRule(const RecurrenceRule *recur);
 #else
-    icalrecurrencetype writeRecurrenceRule(RecurrenceRule *recur);
+    icalrecurrencetype writeRecurrenceRule(const RecurrenceRule *recur);
 #endif
     icalcomponent *writeAlarm(const Alarm::Ptr &alarm);
     icalproperty *writeConference(const Conference &conference);

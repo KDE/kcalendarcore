@@ -221,11 +221,11 @@ icalcomponent *ICalFormatImpl::writeEvent(const Event::Ptr &event, TimeZoneList 
     writeIncidence(vevent, event.staticCast<Incidence>(), tzUsedList);
 
     // start time
-    icalproperty *prop = nullptr;
     icaltimetype start;
 
     const QDateTime dtStart = event->dtStart();
     if (dtStart.isValid()) {
+        icalproperty *prop = nullptr;
         if (event->allDay()) {
             start = writeICalDate(dtStart.date());
             prop = icalproperty_new_dtstart(start);
@@ -817,10 +817,9 @@ icalproperty *ICalFormatImpl::writeAttachment(const Attachment &att)
 }
 
 #if ICAL_CHECK_VERSION(3, 99, 99)
-icalrecurrencetype *ICalFormatImpl::writeRecurrenceRule(RecurrenceRule *recur)
+icalrecurrencetype *ICalFormatImpl::writeRecurrenceRule(const RecurrenceRule *recur)
 #else
-/* cppcheck-suppress constParameterPointer */
-icalrecurrencetype ICalFormatImpl::writeRecurrenceRule(RecurrenceRule *recur)
+icalrecurrencetype ICalFormatImpl::writeRecurrenceRule(const RecurrenceRule *recur)
 #endif
 {
 #if ICAL_CHECK_VERSION(3, 99, 99)
@@ -979,14 +978,13 @@ icalrecurrencetype ICalFormatImpl::writeRecurrenceRule(RecurrenceRule *recur)
 
     const QList<RecurrenceRule::WDayPos> &byd = recur->byDays();
     if (!byd.isEmpty()) {
-        int day;
         index = 0;
 #if ICAL_CHECK_VERSION(3, 99, 99)
         icalrecur_resize_by(&r->by[ICAL_BY_DAY], byd.count());
 #endif
         for (auto it = byd.cbegin(); it != byd.cend(); ++it) {
             const auto &reRule = *it;
-            day = (reRule.day() % 7) + 1; // convert from Monday=1 to Sunday=1
+            int day = (reRule.day() % 7) + 1; // convert from Monday=1 to Sunday=1
             if (reRule.pos() < 0) {
                 day += (-reRule.pos()) * 8;
                 day = -day;
@@ -1666,7 +1664,6 @@ void ICalFormatImpl::readIncidence(icalcomponent *parent, const Incidence::Ptr &
 
     icalproperty *p = icalcomponent_get_first_property(parent, ICAL_ANY_PROPERTY);
 
-    const char *text;
     int intvalue;
     icaldurationtype icalduration;
     QDateTime kdt;
@@ -1787,7 +1784,7 @@ void ICalFormatImpl::readIncidence(icalcomponent *parent, const Incidence::Ptr &
             // We have always supported multiple CATEGORIES properties per component
             // even though the RFC seems to indicate only 1 is permitted.
             // We can't change that -- in order to retain backwards compatibility.
-            text = icalproperty_get_categories(p);
+            const char *text = icalproperty_get_categories(p);
             const QString val = QString::fromUtf8(text);
             const QStringList lstVal = val.split(QLatin1Char(','), Qt::SkipEmptyParts);
             for (const QString &cat : lstVal) {
@@ -2164,14 +2161,13 @@ void ICalFormatImpl::readRecurrence(const struct icalrecurrencetype &r, Recurren
 
     // BYDAY is a special case, since it's not an int list
     QList<RecurrenceRule::WDayPos> wdlst;
-    short day;
     index = 0;
 #if ICAL_CHECK_VERSION(3, 99, 99)
     while (index < r.by[ICAL_BY_DAY].size) {
-        day = r.by[ICAL_BY_DAY].data[index++];
+        short day = r.by[ICAL_BY_DAY].data[index++];
 #else
     while (index < ICAL_BY_DAY_SIZE - 1) {
-        day = r.by_day[index++];
+        short day = r.by_day[index++];
         if (day == ICAL_RECURRENCE_ARRAY_MAX) {
             break;
         }
@@ -2995,8 +2991,8 @@ icalcomponent *ICalFormatImpl::createScheduleComponent(const IncidenceBase::Ptr 
     icalcomponent *message = createCalendarComponent();
 
     // Create VTIMEZONE components for this incidence
-    TimeZoneList zones;
     if (incidence) {
+        TimeZoneList zones;
         const QDateTime kd1 = incidence->dateTime(IncidenceBase::RoleStartTimeZone);
         const QDateTime kd2 = incidence->dateTime(IncidenceBase::RoleEndTimeZone);
 

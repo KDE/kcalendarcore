@@ -673,7 +673,7 @@ bool ICalTimeZoneParser::parsePhase(icalcomponent *c, bool daylight, ICalTimeZon
                 ICalFormat icf;
                 ICalFormatImpl impl(&icf);
 #if ICAL_CHECK_VERSION(3, 99, 99)
-                struct icalrecurrencetype *rrule = icalproperty_get_rrule(prop);
+                const struct icalrecurrencetype *rrule = icalproperty_get_rrule(prop);
                 if (!rrule) {
                     break;
                 }
