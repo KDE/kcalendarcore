@@ -17,3 +17,4 @@ Options:
     - src/android
   enable-lsan: True
   run-installed-library-check-on: ['@all']
+  enable-ubsan: True
